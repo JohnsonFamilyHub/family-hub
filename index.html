@@ -194,6 +194,147 @@ main{padding-top:7px}
 #device-pair-form label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}#device-pair-form input{width:100%;max-width:100%;display:block}#device-pair-form button{margin-top:12px}
 .device-manager-row{background:#f6f8fc;border:1px solid #d7e0ee;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.device-manager-row strong{font-size:16px;margin-right:7px}.device-tag{display:inline-block;padding:3px 8px;border-radius:9px;font-size:12px;font-weight:700}.device-approved{background:#e0f4e9;color:#236646}.device-revoked{background:#f3e3e7;color:#793748}.device-meta{display:block;margin:6px 0;color:#526078}.device-actions{display:flex;flex-wrap:wrap;gap:7px}.device-actions button{font-size:14px;padding:8px 11px}.parent .device-secondary{background:#526b83}.parent .device-danger{background:#87546a}
 </style>
+<style>
+.vacation-form label{display:block;font-weight:700;margin:12px 0 5px;font-size:14px}.vacation-form input,.vacation-form select,.vacation-form textarea{font:16px Arial,sans-serif;border:1px solid #b8c3d4;border-radius:9px;padding:10px;width:100%;max-width:100%;display:block}.vacation-form textarea{resize:vertical;min-height:90px}.vacation-form .vacation-check{display:flex;align-items:center;gap:8px}.vacation-form .vacation-check input{width:auto}.vacation-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vacation-dates input{min-width:0}.vacation-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.vacation-actions button{margin:0}.parent .vacation-secondary{background:#526b83}.vacation-row{border:1px solid #dfe6ef;border-radius:12px;padding:12px;margin:10px 0;background:#f7faff}.vacation-row p{margin:5px 0}.vacation-row small{display:block;color:#526078}.vacation-state{border-radius:10px;background:#f3f6fc;color:#526078;padding:12px;margin:12px 0;font-weight:700}.vacation-state.vacation-active,.vacation-kid-banner{background:#fff2cf;color:#725716}.vacation-kid-banner{border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-size:15px;font-weight:800;text-align:center}.vacation-kid-banner small{display:block;font-weight:600;margin-top:3px}@media(max-width:450px){.vacation-dates{grid-template-columns:1fr}}
+</style>
+<style>
+/* Adventure edition: one family dashboard, two distinct kid profiles.
+   System fonts and CSS-only artwork keep it lightweight on older iPads. */
+:root{--bg:#111821;--surface:#1b2835;--raised:#243443;--line:#415268;--ink:#f1f5f8;--muted:#bacbd7;--gold:#f4ca70;--accent:#f4ca70;--accent-panel:#253949;--accent-ink:#16202a}
+html,body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+body{background:#111821;background:radial-gradient(ellipse at 0 0,#283747 0,transparent 55%),radial-gradient(ellipse at 100% 0,#2c293a 0,transparent 50%),#111821;background-attachment:scroll;color:#f1f5f8;color:var(--ink);min-height:100vh}
+h1,h2,h3,h4,h5,h6,button,summary,.task,.picker,.calendar-toggle{font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
+header{padding:13px 12px 12px;background:#18232e;border-bottom:2px solid #caa95d;box-shadow:0 5px 16px #0004;backdrop-filter:none}
+header h1{color:#f4ca70;font-size:34px;font-size:clamp(26px,4.4vw,43px);font-weight:900;letter-spacing:.025em;line-height:1.15}
+header p,.authbar span{color:#bacbd7}
+.authbar{max-width:1060px;margin:8px auto 0;gap:8px;min-height:20px;justify-content:flex-end}
+.authbar span{font-size:12px;overflow-wrap:anywhere}
+main{max-width:1060px;padding:8px 14px 28px}
+.daily-heading{text-align:left;padding:6px 2px 10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 15px}
+.daily-heading h2{font-size:24px;font-size:clamp(21px,3vw,28px);font-weight:900}
+.daily-heading p{color:#f4ca70;font-size:15px;font-weight:900}
+.daily-overview{margin-bottom:9px}
+.daily-cards{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.weather-card,.daily-cards .family-calendar,.family-calendar,.welcome,.kid-picker,.screen,.countdown-home,.parent{background:#1b2835;border:1px solid #415268;border-radius:16px;box-shadow:0 5px 15px #0003;color:#f1f5f8}
+.weather-card,.daily-cards .family-calendar{padding:12px 14px}
+.weather-card>h3,.daily-cards .family-calendar h3{font-size:23px!important;font-weight:900!important;color:#f4ca70;margin:0 0 10px}
+.weather-split{display:flex;align-items:stretch;gap:0}
+.weather-today,.weather-extra{width:50%;padding:2px 8px;min-width:0}
+.weather-extra{border-top:0!important;border-left:3px solid #415268!important;margin:0!important;padding-top:2px!important;color:#f1f5f8}
+.weather-day-label,.weather-today .weather-day-label{color:#f1f5f8;font-size:20px!important;font-weight:900!important;font-family:inherit}
+.weather-big-icon,#weather-icon{font-size:46px;line-height:1.1}
+.weather-now-label{color:#bacbd7;font-family:inherit;font-size:12px;letter-spacing:.04em}
+.weather-temperature,#weather-temp{color:#f1f5f8;font-size:31px;line-height:1.05;font-weight:900}
+.weather-condition{color:#c9d7e0;font-size:13px}
+.weather-range{color:#f4ca70!important;font-size:16px!important;line-height:1.4!important;white-space:normal!important;letter-spacing:0!important}
+.weather-location,.weather-clothes{color:#bacbd7}
+.calendar-event{border-color:#415268}
+.calendar-date,.calendar-event:nth-child(even) .calendar-date{background:#2b4052;border:1px solid #4f687b;color:#f4ca70;border-radius:10px}
+.calendar-date .day-abbrev,.calendar-date .month-day{font-family:inherit}
+.calendar-event-info strong{color:#f1f5f8}
+.calendar-event-info span,.calendar-note,.status,.device-status,.note,.footer,.welcome p{color:#bacbd7}
+.calendar-toggle,.screen-back,#back-home,.section-heading button,.month-controls button,#hub-update-now{background:#2b4052!important;color:#f1f5f8!important;border:1px solid #62788b!important;box-shadow:none;font-weight:800}
+.calendar-toggle:active,.screen-back:active,#back-home:active,.section-heading button:active{background:#3b5365!important}
+#hub-update-control{margin:4px 0 10px}
+#hub-update-now{padding:5px 10px!important;font-size:11px!important;border-radius:7px!important;color:#bacbd7!important}
+#hub-debug{color:#392c1c}
+.kid-picker{padding:13px 14px 15px}
+.kid-picker h2{font-size:22px;text-align:left;font-weight:900;margin:0 0 9px}
+.kid-picker p{color:#bacbd7}
+.picker-buttons{margin-top:0;gap:12px}
+.kid.blue,.picker.blue{--accent:#c8df9e;--accent-panel:#2c4130;--accent-ink:#18251b;background:#253a2d;background:linear-gradient(145deg,#304b36,#1d3029);border:1px solid #779067;color:#f3f8ef}
+.kid.pink,.picker.pink{--accent:#f1b1dc;--accent-panel:#49304b;--accent-ink:#321d32;background:#422d45;background:linear-gradient(145deg,#51364f,#30283d);border:1px solid #ab7b9e;color:#fff3fb}
+.picker{min-width:0;min-height:150px;padding:12px 8px;border-radius:14px;box-shadow:0 5px 0 #0003,0 8px 14px #0003;position:relative;overflow:hidden;transition:none}
+.picker:active{transform:translateY(2px);box-shadow:0 2px 0 #0003}
+.picker>span:not(.profile-emoji){font-size:27px;line-height:1.15;font-weight:900;color:var(--accent)}
+.picker .profile-emoji,.kid h2 .profile-emoji{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:15px;border:2px solid var(--accent);background:#11182180;color:#fff;font-size:30px;line-height:1;margin:0 0 4px;box-shadow:inset 0 0 0 3px #ffffff0e}
+.picker .home-balances{font-size:14px;color:#f1f5f8;line-height:1.35;white-space:normal;margin-top:6px}
+.picker .home-week{color:#d0ded7;font-size:12px}
+.kid{border-radius:16px;box-shadow:0 6px 20px #0004;padding:16px}
+/* Child dashboard is its own focused screen; the Home button restores the overview. */
+body.kid-view #daily-overview,body.kid-view #countdown-home,body.kid-view #hub-update-control{display:none!important}
+body.kid-view #dashboard-navigation{margin:7px 0 10px}
+.kid h2{font-size:31px;line-height:1.25;font-weight:900;color:var(--accent);display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.kid h2 .profile-emoji{width:43px;height:43px;border-radius:11px;font-size:24px;margin:0}
+.kid .subtitle{color:#d9e1e0;font-size:14px}
+.dashboard-stats{display:flex;gap:7px;margin:10px 0 12px}
+.stat{background:#11182180;border:1px solid #ffffff35;border-radius:9px;color:#f8f9f4;padding:10px;font-weight:900;flex:1;text-align:center;min-width:0}
+.chore-day-nav{background:#11182180;border:1px solid #ffffff35;border-radius:10px;padding:7px;margin:9px 0 6px}
+.chore-day-nav button{background:var(--accent);color:var(--accent-ink);font-weight:900}
+.chore-day-nav button:disabled{background:#222c31;color:#8d9c9e;opacity:1}
+.chore-day-note{color:#e0e7e4}
+.mission-progress{background:#111821a6;border:1px solid #ffffff35;border-radius:12px;padding:12px;margin:10px 0 15px}
+.mission-progress-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:900;color:var(--accent);margin-bottom:8px}
+.mission-progress-track{height:12px;border:1px solid #ffffff35;background:#10171d;border-radius:6px;overflow:hidden}
+.mission-progress-fill{background:var(--accent);height:100%;width:0;transition:width .2s ease;border-radius:5px}
+.mission-progress-note{display:block;font-size:12px;margin-top:6px;color:#d2dedc;font-weight:700}
+.routine,.paid-section,.shop{background:#15212b;border:1px solid #ffffff35;border-radius:13px;padding:14px;margin:11px 0;box-shadow:0 3px 8px #0002}
+.routine h3,.paid-section h3,.shop h3{color:var(--accent);font-size:21px;font-weight:900;margin:0 0 10px}
+.task,.paid-item{background:#263540;color:#f1f5f8;border:1px solid #546574;border-radius:10px;font-weight:800;min-height:58px}
+.task .check,.paid-item .mark{color:#c4d1dc}
+.task.done,.paid-item.done,.task.done:disabled,.paid-item.done:disabled{background:#263e32;border-color:#8cc89d;color:#e8f9eb}
+.task.done .check,.paid-item.done .mark{color:#a9e5b2}
+.paid-item .amount{color:#f4ca70;font-weight:900}
+.submit-routine,.submit-paid,.shop-item button{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);box-shadow:0 3px 0 #0004;border-radius:9px;font-weight:900;min-height:44px}
+.submit-routine:disabled,.submit-paid:disabled,.shop-item button:disabled{background:#263641;color:#c2cfd4;border-color:#485762;opacity:1;box-shadow:none}
+.submit-routine[data-request-status="approved"],.submit-paid[data-request-status="approved"]{color:#d5f6d5;background:#284c36;border-color:#75bd84;opacity:1;box-shadow:none}
+.submit-routine[data-request-status="pending"],.submit-paid[data-request-status="pending"]{color:#ffe3a6;background:#4a3c22;border-color:#b29a55;opacity:1}
+.submit-routine[data-request-status="rejected"]:disabled,.submit-paid[data-request-status="rejected"]:disabled{color:#ffd4c5;background:#52322b;border-color:#b57d69}
+.shop-item,.shop-tier-buttons button{background:#263540;color:#f1f5f8;border:1px solid #546574;border-radius:10px}
+.shop-tier-buttons button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.shop-message,.shop-item small,.submit-message{color:#c5d1dc}
+.countdown-home{padding:13px 15px;margin:11px 0}
+.section-heading h2{font-size:21px;margin:3px 0 8px}
+.countdown-card{background:#283d4d;border:1px solid #536a7b;border-radius:12px}
+.countdown-card .countdown-days{color:#f4ca70;font-size:30px;font-weight:900}
+.countdown-card small,.countdown-empty{color:#bacbd7}
+.month-day-button{background:#263540;color:#f1f5f8;border:1px solid #465a6f}
+.month-day-button.today{border:2px solid #f4ca70}
+.month-day-button.selected{background:#f4ca70;color:#17212a;border-color:#f4ca70;font-weight:900}
+.event-dots{color:#f4ca70}
+.month-day-button.selected .event-dots{color:#17212a}
+.parent#parent-screen{background:transparent;border:0;box-shadow:none;padding:0}
+.parent p,.parent .manager-note,.parent .manager-message,.manage-row small,.approval-card small,.reward-row small,.shopping-area .purchased,.countdown-status,.device-meta,.vacation-row small{color:#bacbd7}
+.parent-module,.hub-accordion,.hub-accordion.nested,.shopping-area,.shopping-group,.manager .manage-row,.manager-form,.manager-summary,.approval-card,.shop-parent,.reward-row,.reward-summary,.countdown-manager-row,.device-manager-row,.vacation-row,.vacation-state{background:#1b2835;color:#f1f5f8;border-color:#415268}
+.parent-module>summary,.parent .hub-accordion.parent-chores>summary,.hub-accordion>summary,.hub-accordion.nested>summary{background:#283d4d;color:#f1f5f8;font-weight:900;border-color:#415268}
+.hub-accordion>summary::after{color:#f4ca70}
+.manager,.shopping-row,.reward-row,.paid-section{border-color:#415268}
+.shopping-area .history-actions button,.shopping-area .purchased button{color:#f1f5f8;background:#344959}
+.parent button,.authbar button,#device-pairing button{background:#f4ca70;color:#16202a;font-weight:900;border:1px solid #f4ca70}
+.parent .secondary,.parent .device-secondary,.parent .vacation-secondary,.manager .secondary{background:#354b5e;color:#f1f5f8;border-color:#677c8d}
+.parent .danger,.parent .device-danger,.parent .reject,.parent li button,.calendar-remove{background:#753f46;color:#fff3f2;border-color:#bb777d}
+.parent input:not([type=checkbox]):not([type=radio]),.parent select,.parent textarea,.shopping-row select,.shopping-row .buy-check{background:#f6f7f9;color:#18232c;border-color:#8194a3}
+.parent .manager-children button{background:#263540;color:#f1f5f8;border:1px solid #546574}
+.parent .manager-children button.selected{background:#c8df9e;color:#18251b;border-color:#c8df9e}
+.parent .manager-children button[data-manager-kid="evie"].selected{background:#f1b1dc;color:#321d32;border-color:#f1b1dc}
+#parent-open{background:#f4ca70;color:#16202a;border-color:#f4ca70}
+#device-pairing{background:#1b2835;color:#f1f5f8;border-color:#62788b}
+#device-pairing p{color:#bacbd7}
+#device-pair-code{color:#f4ca70}
+.vacation-state.vacation-active,.vacation-kid-banner,.preview-label{background:#4a3c22;color:#ffe3a6;border:1px solid #b29a55}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f4ca70;outline-offset:2px}
+@media(max-width:600px){
+ header{padding:12px 8px}main{padding:7px 10px 25px}.authbar{padding:0 10px}
+ .daily-heading{padding:5px 2px 9px}.daily-heading p{font-size:14px}
+ .daily-cards{grid-template-columns:1fr;gap:9px}
+ .weather-card,.daily-cards .family-calendar{padding:11px 12px}
+ .weather-split{display:flex}.weather-today,.weather-extra{width:50%;padding:3px 5px}
+ .weather-card>h3,.daily-cards .family-calendar h3{font-size:20px!important;margin-bottom:6px}
+ .weather-day-label,.weather-today .weather-day-label{font-size:19px!important}
+ .weather-big-icon,#weather-icon{font-size:40px}
+ .weather-temperature,#weather-temp{font-size:30px}
+ .weather-range{font-size:15px!important}
+ .kid-picker{padding:11px 9px}.kid-picker h2{font-size:20px}
+ .picker-buttons{gap:8px}.picker{min-height:137px;padding:10px 5px}
+ .picker>span:not(.profile-emoji){font-size:23px}
+ .picker .home-balances{font-size:12px}.picker .home-week{font-size:11px}
+ .picker .profile-emoji{width:46px;height:46px;font-size:26px}
+ .kid{padding:10px}.stat{font-size:12px;padding:8px 5px}
+ .routine,.paid-section,.shop{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.mission-progress-fill,.picker{transition:none}}
+
+</style>
 </head>
 <body>
 <header><h1>🏡 Johnson Family Hub</h1></header>
@@ -210,15 +351,29 @@ main{padding-top:7px}
  </div>
 </section>
 <p class="status device-status" id="device-status">Checking homebase access…</p><section id="device-pairing" style="display:none" aria-live="polite"><h3>🔗 Connect Homebase</h3><p id="device-pair-status">Checking device access…</p><strong id="device-pair-code" style="display:none"></strong><button type="button" id="device-request-pair" disabled>Get pairing code</button></section><div id="hub-update-control" style="text-align:center;display:none"><button id="hub-update-now" type="button" style="background:#6965b7;color:#fff;border:0;border-radius:9px;padding:7px 12px;font-size:13px">↻ Check for Hub Update</button></div><div id="hub-debug" style="display:none;background:#fff8e9;border:2px solid #d9ac68;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;overflow-wrap:anywhere"><strong>🔎 Homebase diagnostics</strong><p id="hub-debug-auth">Checking sign-in…</p><p id="hub-debug-write">No submission attempted yet.</p><p id="hub-debug-read">Request check not started.</p><button type="button" id="hub-debug-copy">Copy diagnostic details</button><p style="font-size:11px">This panel only appears when the address ends with ?debug=1. It does not change your sign-in or any data.</p></div>
-<section class="kid-picker" id="kid-picker"><h2>Whose dashboard?</h2><p>Tap your name to see chores and rewards.</p><div class="picker-buttons"><button class="picker blue" data-kid="kieran" type="button"><span aria-hidden="true" class="profile-emoji">⭐</span><span>Kieran</span><small class="home-balances" id="kieran-home-balances">⭐ Stars: — · 💰 Savings: —<span class="home-week" id="kieran-home-week">💵 This week: — / $15</span></small></button><button class="picker pink" data-kid="evie" type="button"><span aria-hidden="true" class="profile-emoji">🎀</span><span>Evie</span><small class="home-balances" id="evie-home-balances">⭐ Stars: — · 💰 Savings: —<span class="home-week" id="evie-home-week">💵 This week: — / $15</span></small></button></div></section><div class="hidden" id="dashboard-navigation"><button id="back-home" type="button">← Back to Home</button></div><div class="kids hidden" id="kid-dashboards">
-<section class="kid blue hidden" id="kieran-panel"><h2><span aria-hidden="true" class="profile-emoji">⭐</span> Kieran</h2><p class="subtitle">My daily dashboard</p><div class="dashboard-stats"><span class="stat" id="kieran-stars">⭐ Stars: —</span><span class="stat" id="kieran-savings">💰 Savings: —</span><span class="stat" id="kieran-week">💵 This week: — / $15</span></div><div class="chore-day-nav" aria-label="Choose chore date"><button type="button" data-day-back aria-label="Previous day">‹</button><span class="chore-day-title" data-day-label>Today</span><button type="button" data-day-forward aria-label="Next day">›</button></div><p class="chore-day-note" data-day-note></p><div id="kieran"></div><div class="shop" id="kieran-shop"><h3>🎁 Rewards Shop</h3><p class="shop-message">Tap a star tier below to browse rewards.</p><div class="shop-grid" id="kieran-shop-grid"></div><p class="shop-message" id="kieran-shop-message"></p></div></section>
-<section class="kid pink hidden" id="evie-panel"><h2><span aria-hidden="true" class="profile-emoji">🎀</span> Evie</h2><p class="subtitle">My daily dashboard</p><div class="dashboard-stats"><span class="stat" id="evie-stars">⭐ Stars: —</span><span class="stat" id="evie-savings">💰 Savings: —</span><span class="stat" id="evie-week">💵 This week: — / $15</span></div><div class="chore-day-nav" aria-label="Choose chore date"><button type="button" data-day-back aria-label="Previous day">‹</button><span class="chore-day-title" data-day-label>Today</span><button type="button" data-day-forward aria-label="Next day">›</button></div><p class="chore-day-note" data-day-note></p><div id="evie"></div><div class="shop" id="evie-shop"><h3>🎁 Rewards Shop</h3><p class="shop-message">Tap a star tier below to browse rewards.</p><div class="shop-grid" id="evie-shop-grid"></div><p class="shop-message" id="evie-shop-message"></p></div></section>
+<section class="kid-picker" id="kid-picker"><h2>Choose your dashboard</h2><div class="picker-buttons"><button class="picker blue" data-kid="kieran" type="button"><span aria-hidden="true" class="profile-emoji">🛡️</span><span>Kieran</span><small class="home-balances" id="kieran-home-balances">⭐ Stars: — · 💰 Savings: —<span class="home-week" id="kieran-home-week">💵 This week: — / $15</span></small></button><button class="picker pink" data-kid="evie" type="button"><span aria-hidden="true" class="profile-emoji">🌟</span><span>Evie</span><small class="home-balances" id="evie-home-balances">⭐ Stars: — · 💰 Savings: —<span class="home-week" id="evie-home-week">💵 This week: — / $15</span></small></button></div></section><div class="hidden" id="dashboard-navigation"><button id="back-home" type="button">← Back to Home</button></div><div class="kids hidden" id="kid-dashboards">
+<section class="kid blue hidden" id="kieran-panel"><h2><span aria-hidden="true" class="profile-emoji">🛡️</span> Kieran</h2><p class="subtitle">My daily dashboard</p><div class="dashboard-stats"><span class="stat" id="kieran-stars">⭐ Stars: —</span><span class="stat" id="kieran-savings">💰 Savings: —</span><span class="stat" id="kieran-week">💵 This week: — / $15</span></div><div class="chore-day-nav" aria-label="Choose chore date"><button type="button" data-day-back aria-label="Previous day">‹</button><span class="chore-day-title" data-day-label>Today</span><button type="button" data-day-forward aria-label="Next day">›</button></div><p class="chore-day-note" data-day-note></p><div class="mission-progress" id="kieran-mission-progress" hidden><div class="mission-progress-title"><span>Daily progress</span><span id="kieran-progress-count"></span></div><div class="mission-progress-track" role="progressbar" aria-label="Approved chores and routines" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="mission-progress-fill"></div></div><small class="mission-progress-note" id="kieran-progress-note" aria-live="polite"></small></div><div id="kieran"></div><div class="shop" id="kieran-shop"><h3>🎁 Rewards Shop</h3><p class="shop-message">Tap a star tier below to browse rewards.</p><div class="shop-grid" id="kieran-shop-grid"></div><p class="shop-message" id="kieran-shop-message"></p></div></section>
+<section class="kid pink hidden" id="evie-panel"><h2><span aria-hidden="true" class="profile-emoji">🌟</span> Evie</h2><p class="subtitle">My daily dashboard</p><div class="dashboard-stats"><span class="stat" id="evie-stars">⭐ Stars: —</span><span class="stat" id="evie-savings">💰 Savings: —</span><span class="stat" id="evie-week">💵 This week: — / $15</span></div><div class="chore-day-nav" aria-label="Choose chore date"><button type="button" data-day-back aria-label="Previous day">‹</button><span class="chore-day-title" data-day-label>Today</span><button type="button" data-day-forward aria-label="Next day">›</button></div><p class="chore-day-note" data-day-note></p><div class="mission-progress" id="evie-mission-progress" hidden><div class="mission-progress-title"><span>Daily progress</span><span id="evie-progress-count"></span></div><div class="mission-progress-track" role="progressbar" aria-label="Approved chores and routines" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="mission-progress-fill"></div></div><small class="mission-progress-note" id="evie-progress-note" aria-live="polite"></small></div><div id="evie"></div><div class="shop" id="evie-shop"><h3>🎁 Rewards Shop</h3><p class="shop-message">Tap a star tier below to browse rewards.</p><div class="shop-grid" id="evie-shop-grid"></div><p class="shop-message" id="evie-shop-message"></p></div></section>
 </div>
 <section id="countdown-home" class="countdown-home"><div class="section-heading"><h2>🎉 Coming Up!</h2><button type="button" id="countdown-all">See All ▸</button></div><div id="countdown-preview" class="countdown-grid"></div></section>
 <section id="calendar-screen" class="screen hidden"><button type="button" class="screen-back" data-home>← Home</button><h2>📅 Family Calendar</h2><div class="month-controls"><button type="button" id="month-prev" aria-label="Previous month">‹</button><strong id="month-label"></strong><button type="button" id="month-next" aria-label="Next month">›</button></div><div id="month-grid" class="month-grid"></div><h3 id="selected-day-heading"></h3><div id="selected-day-events"></div></section>
 <section id="countdown-screen" class="screen hidden"><button type="button" class="screen-back" data-home>← Home</button><h2>🎉 All Countdowns</h2><div id="countdown-full" class="countdown-grid"></div></section>
 <section class="parent hidden" id="parent-screen"><button type="button" class="screen-back" data-home>← Home</button><h2>🔒 Parent Area</h2><p id="parent-message">Sign in with an approved parent Google account to access shared family information.</p><div class="hidden" id="parent-content"><details class="parent-module"><summary>🛒 Shared Grocery List</summary><div class="parent-module-body"><h3>🛒 Shared grocery list</h3><p>Add an item here, then check another parent's phone to confirm syncing.</p><form id="grocery-form"><input id="grocery-input" maxlength="100" placeholder="Add a grocery item" required=""/><button type="submit">Add</button></form><ul id="grocery-list"></ul><button id="create-shopping" type="button">Create shopping list from selected items</button><p class="status" id="grocery-status"></p><section class="shopping-area"><h3>🛍️ Shopping List by Store</h3><p class="note">Stores save automatically when you assign or change them. Tap the store to move an item.</p><div id="shopping-groups"></div><details class="hub-accordion nested"><summary>🏬 Manage Stores</summary><p class="note">Rename or remove duplicate stores. Items are moved to Unassigned when a store is removed.</p><div id="store-manager-list"></div><button id="store-add" type="button">+ Add store</button></details><h4>Recently purchased</h4><p class="note">Shows purchases from the last 7 days. Older purchases are hidden, not deleted.</p><div class="history-actions"><button id="clear-purchased" type="button">Clear recently purchased</button></div><div id="shopping-purchased"></div><p class="status" id="shopping-status"></p></section></div></details><details class="hub-accordion parent-chores"><summary>⭐ Chores, Stars &amp; Rewards</summary><details class="hub-accordion nested"><summary>📝 Chore Approvals</summary><h3>📝 Chore approvals</h3><p class="status" id="approval-status">Loading…</p><div id="approval-list"></div></details><details class="hub-accordion nested"><summary>✏️ Manage Chores &amp; Stars</summary><section class="manager" id="chore-manager"><h3>✏️ Manage Chores &amp; Stars</h3><p class="manager-note">Edit schedules for both kids. Changes sync to the homebase iPad. Parent approval is required before rewards are credited.</p><p class="manager-message" id="manager-status">Loading schedules…</p><div class="manager-children" id="manager-choose-child"><button data-manager-kid="kieran" type="button">⭐ Kieran</button><button data-manager-kid="evie" type="button">🎀 Evie</button></div><div class="hidden" id="manager-choose-kind"><button class="secondary" id="manager-back-children" type="button">← Both kids</button><h4 id="manager-kid-heading"></h4><div class="manager-children"><button data-manager-kind="star" type="button">⭐ Star routines</button><button data-manager-kind="paid" type="button">💵 Paid chores</button></div></div><div class="hidden" id="manager-active"><button class="secondary" id="manager-back-kinds" type="button">← Categories</button><h4 id="manager-active-heading"></h4><div class="manager-summary" id="manager-summary"></div></div><div id="manager-list"></div><button id="manager-add" type="button">+ Add chore or routine</button><div class="manager-form hidden" id="manager-editor"><h4 id="manager-editor-title">Edit task</h4><form id="manager-form"><label for="manager-child">Child</label><select id="manager-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select><label for="manager-kind">Type</label><select id="manager-kind"><option value="paid">Paid chore</option><option value="star">Star routine</option></select><label for="manager-name">Name</label><input id="manager-name" maxlength="100" required=""/><label for="manager-icon">Emoji (optional)</label><input id="manager-icon" maxlength="8" placeholder="⭐"/><label for="manager-steps">Checklist steps (one per line; for star routines)</label><textarea id="manager-steps" maxlength="1500" placeholder="Brush teeth
-Get dressed"></textarea><label for="manager-amount">Value ($ for paid chores, stars for routines)</label><input id="manager-amount" max="15" min="0" required="" step="0.25" type="number" value="0.75"/><label>Scheduled days</label><div class="days-grid" id="manager-days"></div><p class="manager-note">Changes to amounts apply to future submissions, not previously approved work. The $15 weekly paid-earnings cap is enforced at approval.</p><button id="manager-save" type="submit">Save changes</button><button class="secondary" id="manager-cancel" type="button">Cancel</button></form></div></section></details><details class="hub-accordion nested"><summary>🎁 Reward Requests</summary><section class="manager" id="shop-approvals"><h3>🎁 Reward requests</h3><p class="note">Approve a reward to deduct stars. Send back a request without deducting any stars.</p><p class="status" id="shop-approval-status">Loading…</p><div id="shop-approval-list"></div></section></details><details class="hub-accordion nested"><summary>💰 Allowance &amp; Stars</summary><section class="manager" id="rewards-manager"><h3>💰 Allowance &amp; Stars</h3><p class="note">Balances carry over. Only parents can record spending, star redemptions, and adjustments.</p><div class="status" id="rewards-parent-status">Loading balances…</div><div id="rewards-parent-list"></div><form class="manager-form" id="rewards-form"><label for="reward-child">Child</label><select id="reward-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select><label for="reward-action">Action</label><select id="reward-action"><option value="spend">Record purchase (subtract savings)</option><option value="redeem">Redeem stars</option><option value="money-adjust">Adjust savings (+ or −)</option><option value="stars-adjust">Adjust stars (+ or −)</option></select><label for="reward-description">Description</label><input id="reward-description" maxlength="120" placeholder="e.g. Pokémon cards" required=""/><label for="reward-amount">Amount (dollars or stars)</label><input id="reward-amount" min="0.01" required="" step="0.01" type="number"/><button id="reward-submit" type="submit">Save transaction</button><p class="status" id="reward-feedback"></p></form></section></details><details class="hub-accordion nested"><summary>🧾 Recent Transactions</summary><h4>Recent transactions</h4><div id="reward-history"></div></details></details><div id="countdown-manager-mount"></div><details class="parent-module"><summary>📱 Device Management</summary><div class="parent-module-body"><form id="device-pair-form"><label for="device-code-input">8-digit pairing code</label><input id="device-code-input" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="1234 5678" required><label for="device-name-input">Device name</label><input id="device-name-input" maxlength="60" value="Homebase iPad"><button type="submit" id="device-approve" disabled>Approve device</button></form><p id="device-manager-status" class="status" aria-live="polite">Loading devices…</p><h4>Connected and disconnected devices</h4><div id="device-manager-list"></div></div></details></div></section>
+Get dressed"></textarea><label for="manager-amount">Value ($ for paid chores, stars for routines)</label><input id="manager-amount" max="15" min="0" required="" step="0.25" type="number" value="0.75"/><label>Scheduled days</label><div class="days-grid" id="manager-days"></div><p class="manager-note">Changes to amounts apply to future submissions, not previously approved work. The $15 weekly paid-earnings cap is enforced at approval.</p><button id="manager-save" type="submit">Save changes</button><button class="secondary" id="manager-cancel" type="button">Cancel</button></form></div></section></details><details class="hub-accordion nested"><summary>🎁 Reward Requests</summary><section class="manager" id="shop-approvals"><h3>🎁 Reward requests</h3><p class="note">Approve a reward to deduct stars. Send back a request without deducting any stars.</p><p class="status" id="shop-approval-status">Loading…</p><div id="shop-approval-list"></div></section></details><details class="hub-accordion nested"><summary>💰 Allowance &amp; Stars</summary><section class="manager" id="rewards-manager"><h3>💰 Allowance &amp; Stars</h3><p class="note">Balances carry over. Only parents can record spending, star redemptions, and adjustments.</p><div class="status" id="rewards-parent-status">Loading balances…</div><div id="rewards-parent-list"></div><form class="manager-form" id="rewards-form"><label for="reward-child">Child</label><select id="reward-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select><label for="reward-action">Action</label><select id="reward-action"><option value="spend">Record purchase (subtract savings)</option><option value="redeem">Redeem stars</option><option value="money-adjust">Adjust savings (+ or −)</option><option value="stars-adjust">Adjust stars (+ or −)</option></select><label for="reward-description">Description</label><input id="reward-description" maxlength="120" placeholder="e.g. Pokémon cards" required=""/><label for="reward-amount">Amount (dollars or stars)</label><input id="reward-amount" min="0.01" required="" step="0.01" type="number"/><button id="reward-submit" type="submit">Save transaction</button><p class="status" id="reward-feedback"></p></form></section></details><details class="hub-accordion nested"><summary>🧾 Recent Transactions</summary><h4>Recent transactions</h4><div id="reward-history"></div></details></details><div id="countdown-manager-mount"></div><details class="parent-module" id="vacation-manager"><summary>🏖️ Vacation Mode</summary><div class="parent-module-body">
+ <p class="note">Change morning routines for school breaks without editing the normal schedule. Dates are inclusive; routines return to normal the next day.</p>
+ <form id="vacation-form" class="vacation-form">
+ <label for="vacation-child">Child</label><select id="vacation-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select>
+ <div id="vacation-current" class="vacation-state" aria-live="polite">Loading vacation settings…</div>
+ <label for="vacation-steps">Vacation morning checklist (one step per line)</label><textarea id="vacation-steps" rows="4" maxlength="1500" required>Wake up when ready
+Brush teeth
+Get dressed</textarea>
+ <label id="vacation-after-wrap" class="vacation-check"><input type="checkbox" id="vacation-after" checked> Pause after-school routine</label>
+ <div class="vacation-dates"><label for="vacation-start">First vacation day<input id="vacation-start" type="date" required></label><label for="vacation-end">Last vacation day<input id="vacation-end" type="date"></label></div>
+ <p class="note">Leave the last day blank to keep Vacation Mode on until you turn it off. Morning stars, evening, bedtime, animal care and paid chores stay as usual.</p>
+ <div class="vacation-actions"><button type="submit" id="vacation-save" disabled>Save schedule</button><button type="button" id="vacation-now" disabled>Turn on now</button><button type="button" id="vacation-off" class="vacation-secondary" disabled>Turn off now</button><button type="button" id="vacation-cancel-edit" class="vacation-secondary hidden">Cancel edit</button></div>
+ </form><p id="vacation-status" class="status" aria-live="polite"></p><div id="vacation-list"></div>
+</div></details>
+<details class="parent-module"><summary>📱 Device Management</summary><div class="parent-module-body"><form id="device-pair-form"><label for="device-code-input">8-digit pairing code</label><input id="device-code-input" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="1234 5678" required><label for="device-name-input">Device name</label><input id="device-name-input" maxlength="60" value="Homebase iPad"><button type="submit" id="device-approve" disabled>Approve device</button></form><p id="device-manager-status" class="status" aria-live="polite">Loading devices…</p><h4>Connected and disconnected devices</h4><div id="device-manager-list"></div></div></details></div></section>
 <div class="footer">Made for the Johnson family ❤️</div>
 </main>
 <script>
@@ -249,6 +404,7 @@ t('k-evening','kieran','star','Evening routine','🌆',all,['Put away toys and b
 t('k-bedtime','kieran','star','Bedtime routine','🌙',all,['Brush teeth upstairs','Use bathroom','In bed on time'],1),
 t('k-chick-tue','kieran','star','Refill chicken feed','🐔',[2],['Refill all three chicken feed buckets'],1),
 t('k-chick-sat','kieran','star','Saturday chickens','🐔',[6],['Refill all three feed buckets','Feed chickens'],1),
+t('k-read-book','kieran','star','Read one book','📚',all,['Read one book to Mom, Dad and/or Evie'],1),
 t('e-morning','evie','star','Morning','☀️',weekdays,['Wake up at 5:30','Brush teeth','Get dressed, socks and shoes','Ready to leave'],1),
 t('e-weekend','evie','star','Weekend morning','☀️',[0,6],['Wake up with your alarm clock','Brush teeth','Get dressed, socks and shoes'],1),
 t('e-church','evie','star','Church morning','⛪',[0],['Wake up by 7:00','Brush teeth','Get dressed, socks and shoes','Ready to leave by 8:00'],1),
@@ -275,9 +431,45 @@ t('laundry','evie','paid','Wash and put away own laundry','🧺',[6],[],.75),
 t('bedsheets','evie','paid','Help change own bedsheets','🛏️',[6],[],.75)
 ];
 window.hubTasks=window.hubDefaults.slice();
-function pict(t){var x=t.toLowerCase(),symbol='⭐';if(x.indexOf('teeth')>=0)symbol='😁';else if(x.indexOf('wake')>=0)symbol='⏰';else if(x.indexOf('hamper')>=0)symbol='🧺';else if(x.indexOf('comfortable')>=0)symbol='👖';else if(x.indexOf('dressed')>=0)symbol='👕';else if(x.indexOf('shower')>=0)symbol='🚿';else if(x.indexOf('bathroom')>=0)symbol='🚽';else if(x.indexOf('leave')>=0)symbol='🎒';else if(x.indexOf('bed')>=0)symbol='🛏️';else if(x.indexOf('keekee')>=0)symbol='🐈';else if(x.indexOf('toys')>=0)symbol='🧸';else if(x.indexOf('water')>=0)symbol='💧';return symbol;}
+window.hubVacationPeriods={kieran:[],evie:[]};
+function vacationDateValid(s){if(typeof s!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s))return false;var d=new Date(s+'T12:00:00');return !isNaN(d.getTime())&&choreDateString(d)===s;}
+window.hubVacationDateValid=vacationDateValid;
+window.hubVacationNormalize=function(data){
+ var out={kieran:[],evie:[]};
+ ['kieran','evie'].forEach(function(child){var list=data&&data[child];if(!Array.isArray(list))return;
+  out[child]=list.filter(function(p){return p&&typeof p.id==='string'&&vacationDateValid(p.start)&&(p.end===''||(vacationDateValid(p.end)&&p.end>=p.start))&&Array.isArray(p.steps)&&p.steps.length>0&&p.steps.length<=15&&p.steps.every(function(s){return typeof s==='string'&&s.trim().length>0&&s.length<=100;})&&typeof p.pauseAfter==='boolean';}).map(function(p){return {id:p.id,start:p.start,end:p.end,steps:p.steps.slice(),pauseAfter:p.pauseAfter};}).sort(function(a,b){return a.start<b.start?-1:a.start>b.start?1:0;});
+ });return out;
+};
+window.hubVacationGet=function(child,date){
+ var periods=window.hubVacationPeriods[child]||[];
+ for(var i=periods.length-1;i>=0;i--){var p=periods[i];if(date>=p.start&&(!p.end||date<=p.end))return p;}
+ return null;
+};
+window.hubVacationIsMorning=function(task){return !!(task&&task.kind==='star'&&['k-school','k-weekend','e-morning','e-weekend'].indexOf(task.id)!==-1);};
+window.hubVacationDisplayTask=function(task,date){
+ var p=window.hubVacationGet(task.child,date);if(!p||!window.hubVacationIsMorning(task))return task;
+ var copy=JSON.parse(JSON.stringify(task));copy.name='Vacation morning';copy.icon='🏖️';copy.steps=p.steps.slice();return copy;
+};
+window.hubVacationTasksForDay=function(tasks,child,date,weekday){
+ var usual=tasks.filter(function(x){return x.child===child&&x.active!==false&&x.days.indexOf(weekday)!==-1;});
+ var p=window.hubVacationGet(child,date);if(!p)return usual;
+ var weekend=weekday===0||weekday===6;
+ var primaryId=child==='kieran'?(weekend?'k-weekend':'k-school'):(weekend?'e-weekend':'e-morning');
+ var mornings=usual.filter(window.hubVacationIsMorning);
+ var prefer=function(x){var st=window.hubRequestStatus[child+'_'+date+'_routine_'+x.id];return st==='approved'||st==='pending';};
+ var base=mornings.filter(prefer)[0]||mornings.filter(function(x){return x.id===primaryId;})[0]||mornings[0]||tasks.filter(function(x){return x.child===child&&x.id===primaryId;})[0]||window.hubDefaults.filter(function(x){return x.child===child&&x.id===primaryId;})[0];
+ var result=usual.filter(function(x){
+  if(window.hubVacationIsMorning(x))return false;
+  if(child==='kieran'&&x.id==='k-after'&&p.pauseAfter){return prefer(x);}
+  return true;
+ });
+ if(base)result.unshift(window.hubVacationDisplayTask(base,date));
+ return result;
+};
+
+function pict(t){var x=t.toLowerCase(),symbol='⭐';if(x.indexOf('read')>=0||x.indexOf('book')>=0)symbol='📚';else if(x.indexOf('teeth')>=0)symbol='😁';else if(x.indexOf('wake')>=0)symbol='⏰';else if(x.indexOf('hamper')>=0)symbol='🧺';else if(x.indexOf('comfortable')>=0)symbol='👖';else if(x.indexOf('dressed')>=0)symbol='👕';else if(x.indexOf('shower')>=0)symbol='🚿';else if(x.indexOf('bathroom')>=0)symbol='🚽';else if(x.indexOf('leave')>=0)symbol='🎒';else if(x.indexOf('bed')>=0)symbol='🛏️';else if(x.indexOf('keekee')>=0)symbol='🐈';else if(x.indexOf('toys')>=0)symbol='🧸';else if(x.indexOf('water')>=0)symbol='💧';return symbol;}
 function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
-window.hubRender=function(tasks){window.hubTasks=tasks;window.hubControls=[];['kieran','evie'].forEach(function(child){var root=document.getElementById(child);root.textContent='';var selectedDay=selectedChoreDate.getDay(),selectedDateKey=choreDateString(selectedChoreDate);var todays=tasks.filter(function(x){return x.child===child&&x.active!==false&&x.days.indexOf(selectedDay)!==-1;});todays.filter(function(x){return x.kind==='star';}).sort(function(a,b){function rank(t){if(t.id==='k-weekend'||t.id==='e-weekend')return -2;if(t.id==='k-church'||t.id==='e-church')return -1;return 0;}return rank(a)-rank(b);}).forEach(function(r){var section=mk('section','routine'),h=mk('h3','',(r.icon||'⭐')+' '+r.name+' · '+Number(r.value||1)+' possible star(s)');section.appendChild(h);var checks=[];var steps=r.steps.slice();if(r.id==='k-evening'&&(selectedDay===0||selectedDay===6))steps.unshift('Shower');steps.forEach(function(step){var b=mk('button','task');b.type='button';b.setAttribute('aria-pressed','false');b.appendChild(mk('span','picture',pict(step)));b.appendChild(mk('span','label',step));var mark=mk('span','check','○');b.appendChild(mark);b.onclick=function(){var done=b.classList.toggle('done');mark.textContent=done?'✓':'○';b.setAttribute('aria-pressed',done?'true':'false');};checks.push(b);section.appendChild(b);});var send=mk('button','submit-routine','Submit');send.type='button';var reqId=child+'_'+selectedDateKey+'_routine_'+r.id;function refresh(){var st=window.hubRequestStatus[reqId];send.disabled=!checks.length||!checks.every(function(b){return b.classList.contains('done');})||!window.hubCanSubmit||!choreDateEditable()||st==='pending'||st==='approved';if(st==='rejected'&&window.hubCanSubmit&&choreDateEditable()&&checks.every(function(b){return b.classList.contains('done');}))send.disabled=false;}checks.forEach(function(b){b.addEventListener('click',refresh);});send.onclick=function(){window.hubSubmit(reqId,child,r.id,send);};window.hubControls.push({id:reqId,button:send,refresh:refresh,lock:function(){checks.forEach(function(b){b.classList.add('done');b.setAttribute('aria-pressed','true');b.querySelector('.check').textContent='✓';b.disabled=true;});}});section.appendChild(send);section.appendChild(mk('p','note','Complete every step, then submit for parent review. Stars are credited after parent approval.'));root.appendChild(section);});var section=mk('section','paid-section');section.appendChild(mk('h3','','Paid chores'));section.appendChild(mk('p','note','Paid chores require parent approval. Approved chores add to your savings.'));todays.filter(function(x){return x.kind==='paid';}).sort(function(a,b){function rank(t){if(t.id==='feed_dogs_morning')return -1;if(t.id==='feed_keekee'||t.id==='feed_dogs_evening')return 1;return 0;}return rank(a)-rank(b);}).forEach(function(r){var b=mk('button','paid-item');b.type='button';b.appendChild(mk('span','picture',r.icon||'💰'));b.appendChild(mk('span','paid-label',r.name));b.appendChild(mk('span','amount','$'+Number(r.value).toFixed(2)));var mark=mk('span','mark','○');b.appendChild(mark);b.onclick=function(){var done=b.classList.toggle('done');mark.textContent=done?'✓':'○';};section.appendChild(b);var send=mk('button','submit-paid','Submit');send.type='button';var reqId=child+'_'+selectedDateKey+'_paid_'+r.id;function refresh(){var st=window.hubRequestStatus[reqId];send.disabled=!b.classList.contains('done')||!window.hubCanSubmit||!choreDateEditable()||st==='pending'||st==='approved';if(st==='rejected'&&window.hubCanSubmit&&choreDateEditable()&&b.classList.contains('done'))send.disabled=false;}b.addEventListener('click',refresh);send.onclick=function(){window.hubSubmit(reqId,child,r.id,send);};window.hubControls.push({id:reqId,button:send,refresh:refresh,lock:function(){b.classList.add('done');mark.textContent='✓';b.disabled=true;}});section.appendChild(send);});root.appendChild(section);});updateChoreDayNavigation();if(window.hubRefreshControls)window.hubRefreshControls();};
+window.hubRender=function(tasks){window.hubTasks=tasks;window.hubControls=[];['kieran','evie'].forEach(function(child){var root=document.getElementById(child);root.textContent='';var selectedDay=selectedChoreDate.getDay(),selectedDateKey=choreDateString(selectedChoreDate);var todays=window.hubVacationTasksForDay(tasks,child,selectedDateKey,selectedDay);var vacation=window.hubVacationGet(child,selectedDateKey);if(vacation){var banner=mk('div','vacation-kid-banner','🏖️ Vacation Mode');banner.appendChild(mk('small','','Relaxed morning routine'));root.appendChild(banner);}todays.filter(function(x){return x.kind==='star';}).sort(function(a,b){function rank(t){if(t.name==='Vacation morning')return -3;if(t.id==='k-weekend'||t.id==='e-weekend')return -2;if(t.id==='k-church'||t.id==='e-church')return -1;return 0;}return rank(a)-rank(b);}).forEach(function(r){var section=mk('section','routine'),h=mk('h3','',(r.icon||'⭐')+' '+r.name+' · '+Number(r.value||1)+' possible star(s)');section.appendChild(h);var checks=[];var steps=r.steps.slice();if(r.id==='k-evening'&&(selectedDay===0||selectedDay===6))steps.unshift('Shower');steps.forEach(function(step){var b=mk('button','task');b.type='button';b.setAttribute('aria-pressed','false');b.appendChild(mk('span','picture',pict(step)));b.appendChild(mk('span','label',step));var mark=mk('span','check','○');b.appendChild(mark);b.onclick=function(){var done=b.classList.toggle('done');mark.textContent=done?'✓':'○';b.setAttribute('aria-pressed',done?'true':'false');};checks.push(b);section.appendChild(b);});var send=mk('button','submit-routine','Submit');send.type='button';var reqId=child+'_'+selectedDateKey+'_routine_'+r.id;function refresh(){var st=window.hubRequestStatus[reqId];send.disabled=!checks.length||!checks.every(function(b){return b.classList.contains('done');})||!window.hubCanSubmit||!choreDateEditable()||st==='pending'||st==='approved';if(st==='rejected'&&window.hubCanSubmit&&choreDateEditable()&&checks.every(function(b){return b.classList.contains('done');}))send.disabled=false;}checks.forEach(function(b){b.addEventListener('click',refresh);});send.onclick=function(){window.hubSubmit(reqId,child,r.id,send);};window.hubControls.push({id:reqId,button:send,refresh:refresh,lock:function(){checks.forEach(function(b){b.classList.add('done');b.setAttribute('aria-pressed','true');b.querySelector('.check').textContent='✓';b.disabled=true;});}});section.appendChild(send);section.appendChild(mk('p','note','Complete every step, then submit for parent review. Stars are credited after parent approval.'));root.appendChild(section);});var section=mk('section','paid-section');section.appendChild(mk('h3','','Paid chores'));section.appendChild(mk('p','note','Paid chores require parent approval. Approved chores add to your savings.'));todays.filter(function(x){return x.kind==='paid';}).sort(function(a,b){function rank(t){if(t.id==='feed_dogs_morning')return -1;if(t.id==='feed_keekee'||t.id==='feed_dogs_evening')return 1;return 0;}return rank(a)-rank(b);}).forEach(function(r){var b=mk('button','paid-item');b.type='button';b.appendChild(mk('span','picture',r.icon||'💰'));b.appendChild(mk('span','paid-label',r.name));b.appendChild(mk('span','amount','$'+Number(r.value).toFixed(2)));var mark=mk('span','mark','○');b.appendChild(mark);b.onclick=function(){var done=b.classList.toggle('done');mark.textContent=done?'✓':'○';};section.appendChild(b);var send=mk('button','submit-paid','Submit');send.type='button';var reqId=child+'_'+selectedDateKey+'_paid_'+r.id;function refresh(){var st=window.hubRequestStatus[reqId];send.disabled=!b.classList.contains('done')||!window.hubCanSubmit||!choreDateEditable()||st==='pending'||st==='approved';if(st==='rejected'&&window.hubCanSubmit&&choreDateEditable()&&b.classList.contains('done'))send.disabled=false;}b.addEventListener('click',refresh);send.onclick=function(){window.hubSubmit(reqId,child,r.id,send);};window.hubControls.push({id:reqId,button:send,refresh:refresh,lock:function(){b.classList.add('done');mark.textContent='✓';b.disabled=true;}});section.appendChild(send);});root.appendChild(section);});updateChoreDayNavigation();if(window.hubRefreshControls)window.hubRefreshControls();};
 window.hubRender(window.hubTasks);
 })();
 </script>
@@ -555,7 +747,7 @@ function openEditor(task){
 }
 function saveTasks(next){
  managerStatus.textContent='Saving schedules…';
- configRef.set({tasks:next}).then(function(){managerStatus.textContent='Schedules saved and synced.';managerEditor.classList.add('hidden');}).catch(function(e){managerStatus.textContent='Could not save: '+e.message;});
+ configRef.set({tasks:next,readingTaskAdded:true},{merge:true}).then(function(){managerStatus.textContent='Schedules saved and synced.';managerEditor.classList.add('hidden');}).catch(function(e){managerStatus.textContent='Could not save: '+e.message;});
 }
 function subscribeConfig(parent){
  configUnsub=configRef.onSnapshot(function(doc){
@@ -596,6 +788,24 @@ function subscribeConfig(parent){
   });
   // Persist for all devices when a parent is signed in; don't grant write access to the iPad.
   if(parent&&doc.exists&&dogChanged){configRef.update({tasks:scheduleTasks}).catch(function(e){managerStatus.textContent='Could not sync dog-feeding changes: '+e.message;});}
+  // Add Kieran's daily reading routine once; later parent edits or removal are respected.
+  var readingDefault=window.hubDefaults.filter(function(t){return t.id==='k-read-book';})[0];
+  var readingInitialized=data&&data.readingTaskAdded===true;
+  if(!readingInitialized&&!scheduleTasks.some(function(t){return t.child==='kieran'&&t.id==='k-read-book';})){
+   scheduleTasks.push(copyTask(readingDefault));
+  }
+  if(parent&&doc.exists&&!readingInitialized){
+   db.runTransaction(function(tx){return tx.get(configRef).then(function(fresh){
+    if(!fresh.exists)return;
+    var current=fresh.data();if(current.readingTaskAdded===true)return;
+    var next=Array.isArray(current.tasks)?current.tasks.slice():window.hubDefaults.slice();
+    if(!next.some(function(t){return t.child==='kieran'&&t.id==='k-read-book';})){
+     if(next.length>=150)throw Error('Schedule is full; remove an unused task to add reading.');
+     next.push(copyTask(readingDefault));
+    }
+    tx.update(configRef,{tasks:next,readingTaskAdded:true});
+   });}).catch(function(e){managerStatus.textContent='Could not sync daily reading: '+e.message;});
+  }
   window.hubRender(scheduleTasks);
   refreshControls();
   if(parent){updateManager();managerStatus.textContent=doc.exists?'Schedules synced.':'Showing default schedules. Save an edit to start syncing custom schedules.';}
@@ -621,7 +831,24 @@ managerForm.onsubmit=function(e){
  saveTasks(next);
 };
 
-function refreshControls(){window.hubControls.forEach(function(c){var st=window.hubRequestStatus[c.id];if(st==='approved')c.lock();else c.button.disabled=false;c.refresh();if(st==='pending')c.button.textContent='Waiting for approval';else if(st==='approved')c.button.textContent='Approved!';else if(st==='rejected')c.button.textContent=c.button.disabled?'Finish steps to resubmit':'Resubmit for approval';else c.button.textContent='Submit';});}
+window.hubProgressReady=false;
+window.hubUpdateMissionProgress=function(){
+ ['kieran','evie'].forEach(function(child){
+  var panel=document.getElementById(child+'-mission-progress');
+  if(!panel)return;
+  panel.hidden=!window.hubProgressReady;
+  if(panel.hidden)return;
+  var controls=window.hubControls.filter(function(c){return c.id.indexOf(child+'_')===0;});
+  var approved=0,pending=0;
+  controls.forEach(function(c){var state=window.hubRequestStatus[c.id];if(state==='approved')approved++;else if(state==='pending')pending++;});
+  var total=controls.length,percent=total?Math.round(approved/total*100):0;
+  document.getElementById(child+'-progress-count').textContent=total?approved+' / '+total+' approved':'No tasks';
+  document.getElementById(child+'-progress-note').textContent=pending?pending+' waiting for approval':(total&&approved===total?'All done! Great job!':(total?'Complete your routines and chores to fill the bar.':'Nothing scheduled for this day.'));
+  var track=panel.querySelector('.mission-progress-track');track.setAttribute('aria-valuenow',String(percent));track.setAttribute('aria-valuetext',approved+' of '+total+' routines and chores approved');
+  panel.querySelector('.mission-progress-fill').style.width=percent+'%';
+ });
+};
+function refreshControls(){window.hubControls.forEach(function(c){var st=window.hubRequestStatus[c.id];c.button.setAttribute('data-request-status',st||'');if(st==='approved')c.lock();else c.button.disabled=false;c.refresh();if(st==='pending')c.button.textContent='Waiting for approval';else if(st==='approved')c.button.textContent='Approved!';else if(st==='rejected')c.button.textContent=c.button.disabled?'Finish steps to resubmit':'Resubmit for approval';else c.button.textContent='Submit';});window.hubUpdateMissionProgress();}
 window.hubRefreshControls=refreshControls;
  window.hubSubmit=function(id,child,taskId,button){
  if(!window.hubCanSubmit){hubDebugLog('write','Submission blocked: device not authorized in page.');return;}
@@ -662,7 +889,7 @@ function money(cents){return '$'+(Number(cents||0)/100).toFixed(2);}
  function currentWeek(){var d=new Date();return mondayKey(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2));}
  function blankBalance(){return {cents:0,stars:0,weekKey:'',weekCents:0};}
  function safeBalance(raw){var b=raw||{};return {cents:Number(b.cents||0),stars:Number(b.stars||0),weekKey:String(b.weekKey||''),weekCents:Number(b.weekCents||0)};}
- function rewardForRequest(doc){var d=doc.data(),prefix=d.child+'_'+d.date+'_',id=doc.id,kind,taskId;if(id.indexOf(prefix+'paid_')===0){kind='paid';taskId=id.slice((prefix+'paid_').length);}else if(id.indexOf(prefix+'routine_')===0){kind='star';taskId=id.slice((prefix+'routine_').length);}else throw Error('Unknown request format; please review this chore manually.');var task=scheduleTasks.filter(function(t){return t.child===d.child&&t.kind===kind&&t.id===taskId;})[0];if(!task)throw Error('Chore is missing from the current schedule; review manually.');var value=Number(task.value);if(!isFinite(value)||value<=0)throw Error('Invalid chore value.');return {kind:kind,task:task,amount:kind==='paid'?Math.round(value*100):value};}
+ function rewardForRequest(doc){var d=doc.data(),prefix=d.child+'_'+d.date+'_',id=doc.id,kind,taskId;if(id.indexOf(prefix+'paid_')===0){kind='paid';taskId=id.slice((prefix+'paid_').length);}else if(id.indexOf(prefix+'routine_')===0){kind='star';taskId=id.slice((prefix+'routine_').length);}else throw Error('Unknown request format; please review this chore manually.');var task=scheduleTasks.filter(function(t){return t.child===d.child&&t.kind===kind&&t.id===taskId;})[0];if(!task&&kind==='star'&&window.hubVacationGet(d.child,d.date))task=window.hubDefaults.filter(function(t){return t.child===d.child&&t.id===taskId&&window.hubVacationIsMorning(t);})[0];if(!task)throw Error('Chore is missing from the current schedule; review manually.');task=window.hubVacationDisplayTask(task,d.date);var value=Number(task.value);if(!isFinite(value)||value<=0)throw Error('Invalid chore value.');return {kind:kind,task:task,amount:kind==='paid'?Math.round(value*100):value};}
  function approveChore(doc,button){var d=doc.data(),reward;try{reward=rewardForRequest(doc);}catch(e){alert(e.message);return;}if(!confirm('Approve '+d.child+' — '+reward.task.name+' for '+d.date+' ('+(reward.kind==='paid'?money(reward.amount):reward.amount+' stars')+')?'))return;button.disabled=true;var balanceRef=rewardRoot.doc(d.child),entryRef=balanceRef.collection('transactions').doc('chore_'+doc.id);db.runTransaction(function(tx){return tx.get(doc.ref).then(function(fresh){if(!fresh.exists||fresh.data().status!=='pending')throw Error('This request was already reviewed.');return tx.get(balanceRef).then(function(balanceDoc){return tx.get(entryRef).then(function(entry){if(entry.exists)throw Error('This chore was already credited.');var b=safeBalance(balanceDoc.data()),deltaCents=0,deltaStars=0,week=mondayKey(d.date);if(reward.kind==='paid'){if(week!==currentWeek())throw Error('This chore is from a previous week. Historical approvals need manual adjustment to preserve the weekly limit.');var weekTotal=b.weekKey===week?b.weekCents:0;if(weekTotal+reward.amount>1500)throw Error('Weekly $15 limit reached. You can send the chore back, but cannot award more this week.');deltaCents=reward.amount;b.cents+=deltaCents;b.weekCents=weekTotal+deltaCents;b.weekKey=week;}else{deltaStars=reward.amount;b.stars+=deltaStars;}tx.set(balanceRef,b);tx.set(entryRef,{kind:'chore',requestId:doc.id,description:reward.task.name,deltaCents:deltaCents,deltaStars:deltaStars,createdAt:firebase.firestore.FieldValue.serverTimestamp(),date:d.date});tx.update(doc.ref,{status:'approved'});});});});}).catch(function(e){alert('Approval not saved: '+e.message);button.disabled=false;});}
  function approvalDetails(doc){
   var d=doc.data(),prefix=String(d.child||'')+'_'+String(d.date||'')+'_',id=doc.id,kind='',taskId='';
@@ -671,14 +898,15 @@ function money(cents){return '$'+(Number(cents||0)/100).toFixed(2);}
   var choices=scheduleTasks.concat(window.hubDefaults||[]),task=null;
   for(var i=0;i<choices.length;i++){if(choices[i].child===d.child&&choices[i].kind===kind&&choices[i].id===taskId){task=choices[i];break;}}
   var fallback={'e-water':'Keekee’s water','feed_keekee':'Feed Keekee (wet food)','dishwasher':'Unload dishwasher','small_trash':'Empty household garbage pails and replace bags','k-after':'After school','k-school':'School morning','k-evening':'Evening routine','k-bedtime':'Bedtime routine','e-morning':'Morning routine','e-evening':'Evening routine','e-bedtime':'Bedtime routine','k-weekend':'Weekend morning','e-weekend':'Weekend morning','k-church':'Church morning','e-church':'Church morning'};
-  var title=task?task.name:(fallback[taskId]||friendlyTaskLabel({child:d.child,date:d.date,taskId:taskId||d.taskId}));
+  if(task)task=window.hubVacationDisplayTask(task,d.date);var title=task?task.name:(fallback[taskId]||friendlyTaskLabel({child:d.child,date:d.date,taskId:taskId||d.taskId}));
   var amount=task?Number(task.value):NaN;
   var detail=kind==='paid'?'💵 Paid chore':'⭐ Star routine';
   if(isFinite(amount)&&amount>0)detail+=' · '+(kind==='paid'?money(Math.round(amount*100)):amount+' '+(amount===1?'star':'stars'));
   else detail+=' · Amount confirmed at approval';
   return {title:title,detail:detail};
  }
- function showApprovals(snapshot){var root=document.getElementById('approval-list');clearApprovals();var count=0;snapshot.forEach(function(doc){var d=doc.data();if(d.status!=='pending')return;count++;var details=approvalDetails(doc),card=document.createElement('div');card.className='approval-card';var name=document.createElement('strong');name.textContent=(d.child==='kieran'?'Kieran':'Evie')+' — '+details.title;card.appendChild(name);var date=document.createElement('small');var dateText=String(d.date||'');var dt=new Date(dateText+'T12:00:00');if(!isNaN(dt.getTime()))dateText=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});date.textContent=dateText+' · '+details.detail;card.appendChild(date);['Approve','Send back'].forEach(function(action){var btn=document.createElement('button');btn.type='button';btn.textContent=action;if(action==='Send back')btn.className='reject';btn.onclick=function(){if(action==='Approve'){approveChore(doc,btn);}else{btn.disabled=true;requests.doc(doc.id).update({status:'rejected'}).catch(function(e){btn.disabled=false;alert(e.message);});}};card.appendChild(btn);});root.appendChild(card);});document.getElementById('approval-status').textContent=count?count+' pending request(s). Approving awards stars or savings.':'No pending chores.';}
+ var lastApprovalSnapshot=null;
+ function showApprovals(snapshot){lastApprovalSnapshot=snapshot;window.hubRequestStatus={};snapshot.forEach(function(doc){window.hubRequestStatus[doc.id]=doc.data().status;});window.hubProgressReady=true;refreshControls();var root=document.getElementById('approval-list');clearApprovals();var count=0;snapshot.forEach(function(doc){var d=doc.data();if(d.status!=='pending')return;count++;var details=approvalDetails(doc),card=document.createElement('div');card.className='approval-card';var name=document.createElement('strong');name.textContent=(d.child==='kieran'?'Kieran':'Evie')+' — '+details.title;card.appendChild(name);var date=document.createElement('small');var dateText=String(d.date||'');var dt=new Date(dateText+'T12:00:00');if(!isNaN(dt.getTime()))dateText=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});date.textContent=dateText+' · '+details.detail;card.appendChild(date);['Approve','Send back'].forEach(function(action){var btn=document.createElement('button');btn.type='button';btn.textContent=action;if(action==='Send back')btn.className='reject';btn.onclick=function(){if(action==='Approve'){approveChore(doc,btn);}else{btn.disabled=true;requests.doc(doc.id).update({status:'rejected'}).catch(function(e){btn.disabled=false;alert(e.message);});}};card.appendChild(btn);});root.appendChild(card);});document.getElementById('approval-status').textContent=count?count+' pending request(s). Approving awards stars or savings.':'No pending chores.';}
 
 function errorText(err){return (err&&err.message)?err.message:'An unexpected error occurred.';}
 login.onclick=function(){status.textContent='Opening Google sign-in…';auth.signInWithPopup(provider).catch(function(err){if(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'){auth.signInWithRedirect(provider).catch(function(e){status.textContent=errorText(e);});}else{status.textContent=errorText(err);}});};
@@ -692,11 +920,11 @@ reconnect.onclick=function(){
  }).catch(function(err){status.textContent='Could not connect: '+errorText(err);}).then(function(){reconnect.disabled=false;});
 };
 function clearList(){while(list.firstChild)list.removeChild(list.firstChild);}
-window.hubOnAccessChanged(function(user){if(unsubscribe){unsubscribe();unsubscribe=null;}if(requestsUnsub){requestsUnsub();requestsUnsub=null;}if(configUnsub){configUnsub();configUnsub=null;}rewardUnsubs.forEach(function(fn){fn();});rewardUnsubs=[];if(shopUnsub){shopUnsub();shopUnsub=null;}balances={kieran:null,evie:null};history={kieran:[],evie:[]};window.hubRender(window.hubDefaults.slice());window.hubCanSubmit=false;window.hubRequestStatus={};renderRewards();renderShop();refreshControls();clearApprovals();clearList();area.classList.add('hidden');document.getElementById('parent-open').classList.add('hidden');if(window.hubNavigate)window.hubNavigate('home');info.textContent='';if(!user){hubDebugLog('auth','No Firebase user signed in.');deviceStatus.textContent='';deviceStatus.style.display='none';status.textContent='Not signed in';msg.textContent='Sign in with an approved parent Google account to access shared family information.';login.classList.remove('hidden');logout.classList.add('hidden');reconnect.classList.remove('hidden');return;}
+window.hubOnAccessChanged(function(user){lastApprovalSnapshot=null;window.hubProgressReady=false;window.hubVacationPeriods={kieran:[],evie:[]};if(unsubscribe){unsubscribe();unsubscribe=null;}if(requestsUnsub){requestsUnsub();requestsUnsub=null;}if(configUnsub){configUnsub();configUnsub=null;}rewardUnsubs.forEach(function(fn){fn();});rewardUnsubs=[];if(shopUnsub){shopUnsub();shopUnsub=null;}balances={kieran:null,evie:null};history={kieran:[],evie:[]};window.hubRender(window.hubDefaults.slice());window.hubCanSubmit=false;window.hubRequestStatus={};renderRewards();renderShop();refreshControls();clearApprovals();clearList();area.classList.add('hidden');document.getElementById('parent-open').classList.add('hidden');if(window.hubNavigate)window.hubNavigate('home');info.textContent='';if(!user){hubDebugLog('auth','No Firebase user signed in.');deviceStatus.textContent='';deviceStatus.style.display='none';status.textContent='Not signed in';msg.textContent='Sign in with an approved parent Google account to access shared family information.';login.classList.remove('hidden');logout.classList.add('hidden');reconnect.classList.remove('hidden');return;}
 hubDebugLog('auth','Signed in: '+(user.isAnonymous?'anonymous':'Google')+' | UID: '+user.uid+' | matches authorized homebase: '+(window.hubIsHomebase(user)?'YES':'NO'));
 
 if(user.isAnonymous){login.classList.add('hidden');logout.classList.add('hidden');reconnect.classList.add('hidden');status.textContent=window.hubIsHomebase(user)?'🏡 Homebase iPad':'Homebase needs parent authorization';if(window.hubIsHomebase(user)){subscribeRewards(false);subscribeConfig(false);}
- if(window.hubIsHomebase(user)){window.hubCanSubmit=true;deviceStatus.textContent='';deviceStatus.style.display='none';requestsUnsub=requests.onSnapshot(function(snapshot){window.hubRequestStatus={};snapshot.forEach(function(doc){window.hubRequestStatus[doc.id]=doc.data().status;});refreshControls();},function(e){deviceStatus.style.display='block';deviceStatus.textContent='Cannot load chores: '+e.message;});}
+ if(window.hubIsHomebase(user)){window.hubCanSubmit=true;deviceStatus.textContent='';deviceStatus.style.display='none';requestsUnsub=requests.onSnapshot(function(snapshot){window.hubRequestStatus={};snapshot.forEach(function(doc){window.hubRequestStatus[doc.id]=doc.data().status;});window.hubProgressReady=true;var date=window.hubSelectedChoreDateKey(),p=window.hubVacationGet('kieran',date),st=window.hubRequestStatus['kieran_'+date+'_routine_k-after'];if(p&&p.pauseAfter&&(st==='pending'||st==='approved')&&!window.hubControls.some(function(c){return c.id==='kieran_'+date+'_routine_k-after';})){window.hubRender(window.hubTasks);}refreshControls();},function(e){deviceStatus.style.display='block';deviceStatus.textContent='Cannot load chores: '+e.message;});}
  else{deviceStatus.textContent='';deviceStatus.style.display='none';}
  refreshControls();return;}
  reconnect.classList.add('hidden');login.classList.add('hidden');logout.classList.remove('hidden');status.textContent='Signed in: '+(user.email||'Google account');
@@ -704,6 +932,119 @@ if(!user.emailVerified||parents.indexOf((user.email||'').toLowerCase())===-1){ms
 msg.textContent='Welcome! Both parents can manage groceries, chores, stars, and approvals.';shopUnsub=shopRequests.onSnapshot(showShopApprovals,function(e){document.getElementById('shop-approval-status').textContent='Cannot load reward requests: '+e.message;});subscribeRewards(true);subscribeConfig(true);area.classList.remove('hidden');document.getElementById('parent-open').classList.remove('hidden');renderRewards();deviceStatus.textContent='';deviceStatus.style.display='none';requestsUnsub=requests.onSnapshot(showApprovals,function(e){document.getElementById('approval-status').textContent='Cannot load approvals: '+e.message;});
 unsubscribe=db.collection('family').doc('johnson').collection('groceries').orderBy('createdAt','asc').onSnapshot(function(snapshot){window.hubGrocerySnapshot=snapshot;if(window.hubDrawShopping)window.hubDrawShopping();},function(err){info.textContent='Cannot load groceries: '+errorText(err);});
 });
+// Vacation settings are separate from normal chores. Only approved parents can write.
+var vacationRef=db.collection('family').doc('johnson').collection('config').doc('vacationMode'),vacationUnsub=null,vacationReady=false,vacationBusy=false,vacationEditing=null,vacationGeneration=0;
+var vacationChild=document.getElementById('vacation-child'),vacationSteps=document.getElementById('vacation-steps'),vacationStart=document.getElementById('vacation-start'),vacationEnd=document.getElementById('vacation-end'),vacationAfter=document.getElementById('vacation-after'),vacationStatus=document.getElementById('vacation-status');
+function vacationToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function prevVacationDay(key){var d=new Date(key+'T12:00:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function vacationDisplayDate(key){return new Date(key+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function vacationRange(p){return vacationDisplayDate(p.start)+(p.end?' – '+vacationDisplayDate(p.end):' – until turned off');}
+function vacationIsParent(){return localParent(auth.currentUser);}
+function vacationPeriodList(child){return window.hubVacationPeriods[child]||[];}
+function vacationActive(){return window.hubVacationGet(vacationChild.value,vacationToday());}
+function vacationMessage(msg){vacationStatus.textContent=msg;}
+function vacationRenderManager(){
+ var child=vacationChild.value,today=vacationToday(),current=window.hubVacationGet(child,today),list=document.getElementById('vacation-list');
+ var writable=vacationReady&&!vacationBusy&&vacationIsParent();
+ var label=document.getElementById('vacation-current');label.textContent=!vacationReady?'Loading vacation settings…':current?'🏖️ Vacation Mode ON · '+vacationRange(current):'Regular routine in effect';
+ label.classList.toggle('vacation-active',!!current);
+ document.getElementById('vacation-save').disabled=!writable;
+ document.getElementById('vacation-save').textContent=vacationEditing?'Save changes':'Save schedule';
+ document.getElementById('vacation-now').disabled=!writable||!!current||!!vacationEditing;
+ document.getElementById('vacation-off').disabled=!writable||!current;
+ document.getElementById('vacation-cancel-edit').classList.toggle('hidden',!vacationEditing);
+ document.getElementById('vacation-after-wrap').style.display=child==='kieran'?'flex':'none';
+ list.textContent='';
+ if(!vacationReady)return;
+ var rows=vacationPeriodList(child).filter(function(p){return !p.end||p.end>=today;});
+ if(!rows.length){list.appendChild(managerElement('p','note','No active or upcoming vacations.'));return;}
+ list.appendChild(managerElement('h4','','Active and upcoming vacations'));
+ rows.forEach(function(p){
+  var row=managerElement('div','vacation-row'),active=p.start<=today&&(!p.end||p.end>=today);
+  row.appendChild(managerElement('strong','',active?'🏖️ Active':'📅 Scheduled'));
+  row.appendChild(managerElement('p','',vacationRange(p)));
+  row.appendChild(managerElement('small','',p.steps.join(' · ')+(child==='kieran'&&p.pauseAfter?' · After-school routine paused':'')));
+  var buttons=managerElement('div','vacation-actions');
+  var edit=managerElement('button','vacation-secondary','Edit');edit.type='button';edit.disabled=!writable;edit.onclick=function(){vacationLoadForm(p);};buttons.appendChild(edit);
+  if(!active){var cancel=managerElement('button','vacation-secondary','Cancel schedule');cancel.type='button';cancel.disabled=!writable;cancel.onclick=function(){if(confirm('Cancel this scheduled vacation?'))vacationWrite('cancel',child,{id:p.id});};buttons.appendChild(cancel);}
+  row.appendChild(buttons);list.appendChild(row);
+ });
+}
+function vacationLoadForm(p){
+ var child=vacationChild.value,today=vacationToday(),periods=vacationPeriodList(child);
+ var template=p||window.hubVacationGet(child,today)||periods[periods.length-1];
+ vacationEditing=p?p.id:null;
+ vacationSteps.value=template?template.steps.join('\n'):'Wake up when ready\nBrush teeth\nGet dressed';
+ vacationAfter.checked=template?template.pauseAfter:true;
+ vacationStart.value=p?p.start:today;
+ vacationEnd.value=p?p.end:((child==='kieran'&&today>='2026-12-22'&&today<='2027-01-04'&&!periods.length)?'2027-01-04':'');
+ vacationStart.min=p&&p.start<today?p.start:today;
+ vacationRenderManager();
+}
+function vacationFormData(now){
+ var steps=vacationSteps.value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+ if(!steps.length||steps.length>15||steps.some(function(s){return s.length>100;}))throw Error('Enter 1–15 checklist steps, up to 100 characters each.');
+ var start=now?vacationToday():vacationStart.value,end=now?'':vacationEnd.value;
+ if(!window.hubVacationDateValid(start)||(end&&!window.hubVacationDateValid(end))||(end&&end<start))throw Error('Choose a valid start and end date.');
+ return {id:vacationEditing||('vac-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)),start:start,end:end,steps:steps,pauseAfter:vacationChild.value==='kieran'&&vacationAfter.checked};
+}
+function vacationOverlap(a,b){return (!a.end||a.end>=b.start)&&(!b.end||b.end>=a.start);}
+function vacationWrite(action,child,value){
+ if(!vacationReady||vacationBusy||!vacationIsParent())return;
+ var today=vacationToday();vacationBusy=true;vacationRenderManager();vacationMessage('Saving vacation settings…');
+ db.runTransaction(function(tx){return tx.get(vacationRef).then(function(snap){
+  var data=window.hubVacationNormalize(snap.exists?snap.data():{}),periods=data[child].slice(),old=null;
+  if(action==='off'){
+   periods=periods.reduce(function(result,p){if(p.start<=today&&(!p.end||p.end>=today)){if(p.start<today){p.end=prevVacationDay(today);result.push(p);}}else result.push(p);return result;},[]);
+  }else if(action==='cancel'){
+   periods=periods.filter(function(p){return !(p.id===value.id&&p.start>today);});
+  }else{
+   var next=JSON.parse(JSON.stringify(value));old=periods.filter(function(p){return p.id===next.id;})[0];
+   if(old&&old.end&&old.end<today)throw Error('This vacation already ended.');
+   if(next.start<today&&(!old||next.start!==old.start))throw Error('New vacation schedules cannot start in the past.');
+   periods=periods.filter(function(p){return p.id!==next.id;});
+   // Starting now cannot erase a future trip: end just before the next scheduled period.
+   if(action==='now'){var future=periods.filter(function(p){return p.start>today;}).sort(function(a,b){return a.start<b.start?-1:1;})[0];if(future)next.end=prevVacationDay(future.start);}
+   // Preserve historical checklist versions when changing a vacation already underway.
+   if(old&&old.start<today){
+    if(next.start!==old.start)throw Error('The start date of an active vacation cannot be changed.');
+    if(next.end&&next.end<today)throw Error('Use Turn off now to end a vacation.');
+    var past=JSON.parse(JSON.stringify(old));past.end=prevVacationDay(today);periods.push(past);
+    next.start=today;next.id='vac-edit-'+Date.now()+'-'+Math.random().toString(36).slice(2,9);
+   }
+   if(periods.some(function(p){return vacationOverlap(p,next);}))throw Error('These dates overlap an existing vacation. Edit or cancel that schedule first.');
+   periods.push(next);
+  }
+  // History only needs to cover the dashboard's 30-day lookback; retain at least a year.
+  var cutoff=new Date(today+'T12:00:00');cutoff.setDate(cutoff.getDate()-365);var cut=cutoff.getFullYear()+'-'+('0'+(cutoff.getMonth()+1)).slice(-2)+'-'+('0'+cutoff.getDate()).slice(-2);
+  data[child]=periods.filter(function(p){return !p.end||p.end>=cut;});
+  if(data[child].length>100)throw Error('Too many vacation entries. Cancel unused future schedules.');
+  tx.set(vacationRef,data);return data;
+ });}).then(function(data){
+  if(!vacationIsParent())return;
+  window.hubVacationPeriods=window.hubVacationNormalize(data);window.hubRender(scheduleTasks);
+  if(lastApprovalSnapshot)showApprovals(lastApprovalSnapshot);
+  vacationEditing=null;vacationLoadForm(null);vacationMessage(action==='off'?'Vacation Mode turned off. Regular routines restored.':action==='cancel'?'Scheduled vacation canceled.':'Vacation settings saved and synced.');
+ }).catch(function(e){vacationMessage('Could not save: '+e.message);}).then(function(){vacationBusy=false;vacationRenderManager();});
+}
+vacationChild.onchange=function(){vacationMessage('');vacationLoadForm(null);};
+document.getElementById('vacation-form').onsubmit=function(e){e.preventDefault();try{vacationWrite('save',vacationChild.value,vacationFormData(false));}catch(err){vacationMessage(err.message);}};
+document.getElementById('vacation-now').onclick=function(){try{vacationWrite('now',vacationChild.value,vacationFormData(true));}catch(err){vacationMessage(err.message);}};
+document.getElementById('vacation-off').onclick=function(){if(confirm('Turn off Vacation Mode now and restore the regular routine?'))vacationWrite('off',vacationChild.value,{});};
+document.getElementById('vacation-cancel-edit').onclick=function(){vacationLoadForm(null);vacationMessage('');};
+vacationLoadForm(null);
+window.hubOnAccessChanged(function(user){
+ if(vacationUnsub){vacationUnsub();vacationUnsub=null;}var token=++vacationGeneration;
+ vacationReady=false;vacationEditing=null;window.hubVacationPeriods={kieran:[],evie:[]};vacationRenderManager();
+ if(!localParent(user)&&!window.hubIsHomebase(user))return;
+ vacationUnsub=vacationRef.onSnapshot(function(snap){
+  if(token!==vacationGeneration)return;var next=window.hubVacationNormalize(snap.exists?snap.data():{}),changed=JSON.stringify(next)!==JSON.stringify(window.hubVacationPeriods),first=!vacationReady;
+  window.hubVacationPeriods=next;vacationReady=true;
+  if(changed){window.hubRender(window.hubTasks);if(lastApprovalSnapshot&&localParent(user))showApprovals(lastApprovalSnapshot);}
+  if(first&&localParent(user))vacationLoadForm(null);else vacationRenderManager();
+ },function(e){if(token!==vacationGeneration)return;vacationReady=false;vacationMessage('Cannot sync vacation settings: '+e.message);vacationRenderManager();});
+});
+
 auth.getRedirectResult().catch(function(err){status.textContent=errorText(err);});
 document.getElementById('grocery-form').onsubmit=function(event){event.preventDefault();var field=document.getElementById('grocery-input'),name=field.value.trim();if(!name)return;info.textContent='Saving…';db.collection('family').doc('johnson').collection('groceries').add({name:name,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){field.value='';}).catch(function(err){info.textContent='Could not save: '+errorText(err);});};
 // Shopping lists use the existing groceries collection; preferred stores persist separately.
@@ -762,9 +1103,9 @@ auth.onAuthStateChanged(function(user){if(prefsUnsub){prefsUnsub();prefsUnsub=nu
 (function(){
 'use strict';
 var picker=document.getElementById('kid-picker'),nav=document.getElementById('dashboard-navigation'),dashboards=document.getElementById('kid-dashboards');
-function openKid(id){picker.classList.add('hidden');nav.classList.remove('hidden');dashboards.classList.remove('hidden');document.getElementById('kieran-panel').classList.toggle('hidden',id!=='kieran');document.getElementById('evie-panel').classList.toggle('hidden',id!=='evie');window.scrollTo(0,0);}
+function openKid(id){document.body.classList.add('kid-view');picker.classList.add('hidden');nav.classList.remove('hidden');dashboards.classList.remove('hidden');document.getElementById('kieran-panel').classList.toggle('hidden',id!=='kieran');document.getElementById('evie-panel').classList.toggle('hidden',id!=='evie');window.scrollTo(0,0);}
 var buttons=document.querySelectorAll('[data-kid]');for(var i=0;i<buttons.length;i++){buttons[i].onclick=function(){openKid(this.getAttribute('data-kid'));};}
-document.getElementById('back-home').onclick=function(){dashboards.classList.add('hidden');nav.classList.add('hidden');picker.classList.remove('hidden');document.getElementById('kieran-panel').classList.add('hidden');document.getElementById('evie-panel').classList.add('hidden');window.scrollTo(0,0);};
+document.getElementById('back-home').onclick=function(){document.body.classList.remove('kid-view');dashboards.classList.add('hidden');nav.classList.add('hidden');picker.classList.remove('hidden');document.getElementById('kieran-panel').classList.add('hidden');document.getElementById('evie-panel').classList.add('hidden');window.scrollTo(0,0);};
 })();
 </script>
 <script>
@@ -866,6 +1207,7 @@ window.hubOnAccessChanged(function(user){
  var homeParts=['daily-overview','device-status','device-pairing','kid-picker','dashboard-navigation','kid-dashboards','countdown-home'];
  var screenIds=['calendar-screen','countdown-screen','parent-screen'];
  window.hubNavigate=function(page){
+  document.body.classList.remove('kid-view');
   var isHome=page==='home';
   homeParts.forEach(function(id){var e=document.getElementById(id);if(!e)return;if(id==='dashboard-navigation'||id==='kid-dashboards'){if(!isHome)e.classList.add('hidden');}else e.classList.toggle('hidden',!isHome);});
   screenIds.forEach(function(id){document.getElementById(id).classList.toggle('hidden',id!==page+'-screen');});
@@ -925,7 +1267,7 @@ window.hubOnAccessChanged(function(user){
    Does not clear storage, log out, or modify Firebase authentication. */
 (function(){
  'use strict';
- var release='JFH_RELEASE_20261222_DEVICE_PAIRING_01';
+ var release='JFH_RELEASE_20261222_ADVENTURE_EDITION_01';
  var startedDay=localDay();
  var checking=false,lastCheck=0,reloadPending=false;
  function localDay(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
