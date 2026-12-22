@@ -188,7 +188,13 @@ main{padding-top:7px}
 .calendar-remove{display:block;margin-top:7px;border:0;border-radius:7px;background:#87546a;color:white;font-size:12px;padding:7px 10px;cursor:pointer}
 .weather-range{font-size:clamp(12px,1.8vw,17px)!important;font-weight:900!important;line-height:1.4!important;white-space:nowrap!important;letter-spacing:-.3px;}
 @media(max-width:600px){.weather-range{font-size:clamp(14px,3.4vw,17px)!important;}}
-</style></head>
+</style><style>
+#device-pairing{background:#fff;border:2px solid #d9e0f2;border-radius:18px;padding:17px;margin:10px 0;text-align:center}
+#device-pairing h3{margin:0 0 7px}#device-pairing p{margin:6px 0 12px;line-height:1.4;color:#526078}#device-pair-code{font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:3px;color:#2457a7}#device-pairing button{border:0;border-radius:10px;background:#2457a7;color:white;padding:12px 18px;font-size:16px;font-weight:700}#device-pairing button:disabled{opacity:.6}
+#device-pair-form label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}#device-pair-form input{width:100%;max-width:100%;display:block}#device-pair-form button{margin-top:12px}
+.device-manager-row{background:#f6f8fc;border:1px solid #d7e0ee;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.device-manager-row strong{font-size:16px;margin-right:7px}.device-tag{display:inline-block;padding:3px 8px;border-radius:9px;font-size:12px;font-weight:700}.device-approved{background:#e0f4e9;color:#236646}.device-revoked{background:#f3e3e7;color:#793748}.device-meta{display:block;margin:6px 0;color:#526078}.device-actions{display:flex;flex-wrap:wrap;gap:7px}.device-actions button{font-size:14px;padding:8px 11px}.parent .device-secondary{background:#526b83}.parent .device-danger{background:#87546a}
+</style>
+</head>
 <body>
 <header><h1>🏡 Johnson Family Hub</h1></header>
 <div class="authbar"><span id="auth-status">Parent sign-in not connected</span><button id="login" type="button">Parent Google sign-in</button><button class="hidden" id="logout" type="button">Sign out</button><button class="hidden" id="parent-open" type="button">🔒 Parent Area</button><button class="hidden" id="reconnect-homebase" type="button">Reconnect Homebase iPad</button></div>
@@ -203,7 +209,7 @@ main{padding-top:7px}
   <section class="family-calendar" id="family-calendar"><h3>📅 Today's Events</h3><p class="status" id="calendar-status">Sign in on an approved device to see family events.</p><div id="calendar-events"></div><button aria-expanded="false" class="calendar-toggle" id="calendar-toggle" type="button">View Full Calendar ▾</button></section>
  </div>
 </section>
-<p class="status device-status" id="device-status">Checking homebase access…</p><div id="hub-update-control" style="text-align:center;display:none"><button id="hub-update-now" type="button" style="background:#6965b7;color:#fff;border:0;border-radius:9px;padding:7px 12px;font-size:13px">↻ Check for Hub Update</button></div><div id="hub-debug" style="display:none;background:#fff8e9;border:2px solid #d9ac68;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;overflow-wrap:anywhere"><strong>🔎 Homebase diagnostics</strong><p id="hub-debug-auth">Checking sign-in…</p><p id="hub-debug-write">No submission attempted yet.</p><p id="hub-debug-read">Request check not started.</p><button type="button" id="hub-debug-copy">Copy diagnostic details</button><p style="font-size:11px">This panel only appears when the address ends with ?debug=1. It does not change your sign-in or any data.</p></div>
+<p class="status device-status" id="device-status">Checking homebase access…</p><section id="device-pairing" style="display:none" aria-live="polite"><h3>🔗 Connect Homebase</h3><p id="device-pair-status">Checking device access…</p><strong id="device-pair-code" style="display:none"></strong><button type="button" id="device-request-pair" disabled>Get pairing code</button></section><div id="hub-update-control" style="text-align:center;display:none"><button id="hub-update-now" type="button" style="background:#6965b7;color:#fff;border:0;border-radius:9px;padding:7px 12px;font-size:13px">↻ Check for Hub Update</button></div><div id="hub-debug" style="display:none;background:#fff8e9;border:2px solid #d9ac68;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;overflow-wrap:anywhere"><strong>🔎 Homebase diagnostics</strong><p id="hub-debug-auth">Checking sign-in…</p><p id="hub-debug-write">No submission attempted yet.</p><p id="hub-debug-read">Request check not started.</p><button type="button" id="hub-debug-copy">Copy diagnostic details</button><p style="font-size:11px">This panel only appears when the address ends with ?debug=1. It does not change your sign-in or any data.</p></div>
 <section class="kid-picker" id="kid-picker"><h2>Whose dashboard?</h2><p>Tap your name to see chores and rewards.</p><div class="picker-buttons"><button class="picker blue" data-kid="kieran" type="button"><span aria-hidden="true" class="profile-emoji">⭐</span><span>Kieran</span><small class="home-balances" id="kieran-home-balances">⭐ Stars: — · 💰 Savings: —<span class="home-week" id="kieran-home-week">💵 This week: — / $15</span></small></button><button class="picker pink" data-kid="evie" type="button"><span aria-hidden="true" class="profile-emoji">🎀</span><span>Evie</span><small class="home-balances" id="evie-home-balances">⭐ Stars: — · 💰 Savings: —<span class="home-week" id="evie-home-week">💵 This week: — / $15</span></small></button></div></section><div class="hidden" id="dashboard-navigation"><button id="back-home" type="button">← Back to Home</button></div><div class="kids hidden" id="kid-dashboards">
 <section class="kid blue hidden" id="kieran-panel"><h2><span aria-hidden="true" class="profile-emoji">⭐</span> Kieran</h2><p class="subtitle">My daily dashboard</p><div class="dashboard-stats"><span class="stat" id="kieran-stars">⭐ Stars: —</span><span class="stat" id="kieran-savings">💰 Savings: —</span><span class="stat" id="kieran-week">💵 This week: — / $15</span></div><div class="chore-day-nav" aria-label="Choose chore date"><button type="button" data-day-back aria-label="Previous day">‹</button><span class="chore-day-title" data-day-label>Today</span><button type="button" data-day-forward aria-label="Next day">›</button></div><p class="chore-day-note" data-day-note></p><div id="kieran"></div><div class="shop" id="kieran-shop"><h3>🎁 Rewards Shop</h3><p class="shop-message">Tap a star tier below to browse rewards.</p><div class="shop-grid" id="kieran-shop-grid"></div><p class="shop-message" id="kieran-shop-message"></p></div></section>
 <section class="kid pink hidden" id="evie-panel"><h2><span aria-hidden="true" class="profile-emoji">🎀</span> Evie</h2><p class="subtitle">My daily dashboard</p><div class="dashboard-stats"><span class="stat" id="evie-stars">⭐ Stars: —</span><span class="stat" id="evie-savings">💰 Savings: —</span><span class="stat" id="evie-week">💵 This week: — / $15</span></div><div class="chore-day-nav" aria-label="Choose chore date"><button type="button" data-day-back aria-label="Previous day">‹</button><span class="chore-day-title" data-day-label>Today</span><button type="button" data-day-forward aria-label="Next day">›</button></div><p class="chore-day-note" data-day-note></p><div id="evie"></div><div class="shop" id="evie-shop"><h3>🎁 Rewards Shop</h3><p class="shop-message">Tap a star tier below to browse rewards.</p><div class="shop-grid" id="evie-shop-grid"></div><p class="shop-message" id="evie-shop-message"></p></div></section>
@@ -212,7 +218,7 @@ main{padding-top:7px}
 <section id="calendar-screen" class="screen hidden"><button type="button" class="screen-back" data-home>← Home</button><h2>📅 Family Calendar</h2><div class="month-controls"><button type="button" id="month-prev" aria-label="Previous month">‹</button><strong id="month-label"></strong><button type="button" id="month-next" aria-label="Next month">›</button></div><div id="month-grid" class="month-grid"></div><h3 id="selected-day-heading"></h3><div id="selected-day-events"></div></section>
 <section id="countdown-screen" class="screen hidden"><button type="button" class="screen-back" data-home>← Home</button><h2>🎉 All Countdowns</h2><div id="countdown-full" class="countdown-grid"></div></section>
 <section class="parent hidden" id="parent-screen"><button type="button" class="screen-back" data-home>← Home</button><h2>🔒 Parent Area</h2><p id="parent-message">Sign in with an approved parent Google account to access shared family information.</p><div class="hidden" id="parent-content"><details class="parent-module"><summary>🛒 Shared Grocery List</summary><div class="parent-module-body"><h3>🛒 Shared grocery list</h3><p>Add an item here, then check another parent's phone to confirm syncing.</p><form id="grocery-form"><input id="grocery-input" maxlength="100" placeholder="Add a grocery item" required=""/><button type="submit">Add</button></form><ul id="grocery-list"></ul><button id="create-shopping" type="button">Create shopping list from selected items</button><p class="status" id="grocery-status"></p><section class="shopping-area"><h3>🛍️ Shopping List by Store</h3><p class="note">Stores save automatically when you assign or change them. Tap the store to move an item.</p><div id="shopping-groups"></div><details class="hub-accordion nested"><summary>🏬 Manage Stores</summary><p class="note">Rename or remove duplicate stores. Items are moved to Unassigned when a store is removed.</p><div id="store-manager-list"></div><button id="store-add" type="button">+ Add store</button></details><h4>Recently purchased</h4><p class="note">Shows purchases from the last 7 days. Older purchases are hidden, not deleted.</p><div class="history-actions"><button id="clear-purchased" type="button">Clear recently purchased</button></div><div id="shopping-purchased"></div><p class="status" id="shopping-status"></p></section></div></details><details class="hub-accordion parent-chores"><summary>⭐ Chores, Stars &amp; Rewards</summary><details class="hub-accordion nested"><summary>📝 Chore Approvals</summary><h3>📝 Chore approvals</h3><p class="status" id="approval-status">Loading…</p><div id="approval-list"></div></details><details class="hub-accordion nested"><summary>✏️ Manage Chores &amp; Stars</summary><section class="manager" id="chore-manager"><h3>✏️ Manage Chores &amp; Stars</h3><p class="manager-note">Edit schedules for both kids. Changes sync to the homebase iPad. Parent approval is required before rewards are credited.</p><p class="manager-message" id="manager-status">Loading schedules…</p><div class="manager-children" id="manager-choose-child"><button data-manager-kid="kieran" type="button">⭐ Kieran</button><button data-manager-kid="evie" type="button">🎀 Evie</button></div><div class="hidden" id="manager-choose-kind"><button class="secondary" id="manager-back-children" type="button">← Both kids</button><h4 id="manager-kid-heading"></h4><div class="manager-children"><button data-manager-kind="star" type="button">⭐ Star routines</button><button data-manager-kind="paid" type="button">💵 Paid chores</button></div></div><div class="hidden" id="manager-active"><button class="secondary" id="manager-back-kinds" type="button">← Categories</button><h4 id="manager-active-heading"></h4><div class="manager-summary" id="manager-summary"></div></div><div id="manager-list"></div><button id="manager-add" type="button">+ Add chore or routine</button><div class="manager-form hidden" id="manager-editor"><h4 id="manager-editor-title">Edit task</h4><form id="manager-form"><label for="manager-child">Child</label><select id="manager-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select><label for="manager-kind">Type</label><select id="manager-kind"><option value="paid">Paid chore</option><option value="star">Star routine</option></select><label for="manager-name">Name</label><input id="manager-name" maxlength="100" required=""/><label for="manager-icon">Emoji (optional)</label><input id="manager-icon" maxlength="8" placeholder="⭐"/><label for="manager-steps">Checklist steps (one per line; for star routines)</label><textarea id="manager-steps" maxlength="1500" placeholder="Brush teeth
-Get dressed"></textarea><label for="manager-amount">Value ($ for paid chores, stars for routines)</label><input id="manager-amount" max="15" min="0" required="" step="0.25" type="number" value="0.75"/><label>Scheduled days</label><div class="days-grid" id="manager-days"></div><p class="manager-note">Changes to amounts apply to future submissions, not previously approved work. The $15 weekly paid-earnings cap is enforced at approval.</p><button id="manager-save" type="submit">Save changes</button><button class="secondary" id="manager-cancel" type="button">Cancel</button></form></div></section></details><details class="hub-accordion nested"><summary>🎁 Reward Requests</summary><section class="manager" id="shop-approvals"><h3>🎁 Reward requests</h3><p class="note">Approve a reward to deduct stars. Send back a request without deducting any stars.</p><p class="status" id="shop-approval-status">Loading…</p><div id="shop-approval-list"></div></section></details><details class="hub-accordion nested"><summary>💰 Allowance &amp; Stars</summary><section class="manager" id="rewards-manager"><h3>💰 Allowance &amp; Stars</h3><p class="note">Balances carry over. Only parents can record spending, star redemptions, and adjustments.</p><div class="status" id="rewards-parent-status">Loading balances…</div><div id="rewards-parent-list"></div><form class="manager-form" id="rewards-form"><label for="reward-child">Child</label><select id="reward-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select><label for="reward-action">Action</label><select id="reward-action"><option value="spend">Record purchase (subtract savings)</option><option value="redeem">Redeem stars</option><option value="money-adjust">Adjust savings (+ or −)</option><option value="stars-adjust">Adjust stars (+ or −)</option></select><label for="reward-description">Description</label><input id="reward-description" maxlength="120" placeholder="e.g. Pokémon cards" required=""/><label for="reward-amount">Amount (dollars or stars)</label><input id="reward-amount" min="0.01" required="" step="0.01" type="number"/><button id="reward-submit" type="submit">Save transaction</button><p class="status" id="reward-feedback"></p></form></section></details><details class="hub-accordion nested"><summary>🧾 Recent Transactions</summary><h4>Recent transactions</h4><div id="reward-history"></div></details></details><div id="countdown-manager-mount"></div></div></section>
+Get dressed"></textarea><label for="manager-amount">Value ($ for paid chores, stars for routines)</label><input id="manager-amount" max="15" min="0" required="" step="0.25" type="number" value="0.75"/><label>Scheduled days</label><div class="days-grid" id="manager-days"></div><p class="manager-note">Changes to amounts apply to future submissions, not previously approved work. The $15 weekly paid-earnings cap is enforced at approval.</p><button id="manager-save" type="submit">Save changes</button><button class="secondary" id="manager-cancel" type="button">Cancel</button></form></div></section></details><details class="hub-accordion nested"><summary>🎁 Reward Requests</summary><section class="manager" id="shop-approvals"><h3>🎁 Reward requests</h3><p class="note">Approve a reward to deduct stars. Send back a request without deducting any stars.</p><p class="status" id="shop-approval-status">Loading…</p><div id="shop-approval-list"></div></section></details><details class="hub-accordion nested"><summary>💰 Allowance &amp; Stars</summary><section class="manager" id="rewards-manager"><h3>💰 Allowance &amp; Stars</h3><p class="note">Balances carry over. Only parents can record spending, star redemptions, and adjustments.</p><div class="status" id="rewards-parent-status">Loading balances…</div><div id="rewards-parent-list"></div><form class="manager-form" id="rewards-form"><label for="reward-child">Child</label><select id="reward-child"><option value="kieran">Kieran</option><option value="evie">Evie</option></select><label for="reward-action">Action</label><select id="reward-action"><option value="spend">Record purchase (subtract savings)</option><option value="redeem">Redeem stars</option><option value="money-adjust">Adjust savings (+ or −)</option><option value="stars-adjust">Adjust stars (+ or −)</option></select><label for="reward-description">Description</label><input id="reward-description" maxlength="120" placeholder="e.g. Pokémon cards" required=""/><label for="reward-amount">Amount (dollars or stars)</label><input id="reward-amount" min="0.01" required="" step="0.01" type="number"/><button id="reward-submit" type="submit">Save transaction</button><p class="status" id="reward-feedback"></p></form></section></details><details class="hub-accordion nested"><summary>🧾 Recent Transactions</summary><h4>Recent transactions</h4><div id="reward-history"></div></details></details><div id="countdown-manager-mount"></div><details class="parent-module"><summary>📱 Device Management</summary><div class="parent-module-body"><form id="device-pair-form"><label for="device-code-input">8-digit pairing code</label><input id="device-code-input" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="1234 5678" required><label for="device-name-input">Device name</label><input id="device-name-input" maxlength="60" value="Homebase iPad"><button type="submit" id="device-approve" disabled>Approve device</button></form><p id="device-manager-status" class="status" aria-live="polite">Loading devices…</p><h4>Connected and disconnected devices</h4><div id="device-manager-list"></div></div></details></div></section>
 <div class="footer">Made for the Johnson family ❤️</div>
 </main>
 <script>
@@ -288,6 +294,166 @@ if(!window.firebase){status.textContent='Firebase could not load. Check your int
 firebase.initializeApp(cfg);
 var auth=firebase.auth(),db=firebase.firestore(),provider=new firebase.auth.GoogleAuthProvider(),unsubscribe=null,requestsUnsub=null;
 var homeUid=['GJprO8II11grgG9nffWdUeHE14K3','UZepnsVmXDOIJAhfraw2bEOIPXq1','jSHsYKuMmqcuIQoyeNrbbChkn9i1'];
+// Device access is checked once here, and shared by chores, calendar and countdowns.
+var deviceRegistry=db.collection('family').doc('johnson').collection('devices');
+var accessUser=null,accessGranted=false,accessKey=null,accessListeners=[];
+var deviceWatch=null,managerWatch=null,deviceRecord=null,knownDevices={},deviceReady=false,registryReady=false;
+var heartbeatTimer=null,requestBusy=false,pairingLife=30*60*1000;
+var pairPanel=document.getElementById('device-pairing'),pairCode=document.getElementById('device-pair-code'),pairButton=document.getElementById('device-request-pair'),pairStatus=document.getElementById('device-pair-status');
+var managerDeviceStatus=document.getElementById('device-manager-status'),pairForm=document.getElementById('device-pair-form'),approveButton=document.getElementById('device-approve');
+var deviceList=document.getElementById('device-manager-list');
+function localParent(user){return !!(user&&!user.isAnonymous&&user.emailVerified&&parents.indexOf((user.email||'').toLowerCase())!==-1);}
+function serverTime(){return firebase.firestore.FieldValue.serverTimestamp();}
+function dateMillis(value){return value&&typeof value.toMillis==='function'?value.toMillis():0;}
+function validPairing(data){var age=data?Date.now()-dateMillis(data.requestedAt):Infinity;return !!(data&&data.status==='pending'&&/^\d{8}$/.test(data.code||'')&&dateMillis(data.requestedAt)>0&&age>=-60000&&age<pairingLife);}
+function deviceMessage(text){managerDeviceStatus.textContent=text;}
+function pairMessage(text){pairStatus.textContent=text;}
+function publishAccess(user,allowed){
+ var key=(user?user.uid:'signed-out')+'|'+(allowed?'home':'no-home');
+ accessUser=user;accessGranted=!!allowed;
+ if(key===accessKey)return;
+ accessKey=key;
+ accessListeners.forEach(function(callback){try{callback(user);}catch(e){console.error('Hub access listener:',e);}});
+}
+window.hubIsHomebase=function(user){return !!(user&&user.isAnonymous&&accessUser&&user.uid===accessUser.uid&&accessGranted);};
+window.hubOnAccessChanged=function(callback){accessListeners.push(callback);if(accessKey!==null)callback(accessUser);};
+function refreshPairPanel(){
+ var visible=!!(accessUser&&accessUser.isAnonymous&&!accessGranted);
+ pairPanel.style.display=visible?'block':'none';
+ if(!visible)return;
+ var active=validPairing(deviceRecord);
+ pairCode.textContent=active?deviceRecord.code.slice(0,4)+' '+deviceRecord.code.slice(4):'';
+ pairCode.style.display=active?'block':'none';
+ pairButton.disabled=requestBusy||!deviceReady||active||(deviceRecord&&deviceRecord.status==='revoked');
+ pairButton.textContent=active?'Waiting for parent approval':requestBusy?'Connecting…':'Get pairing code';
+ if(!deviceReady)pairMessage('Connecting to Firebase. Check Wi-Fi if this takes a while.');
+ else if(deviceRecord&&deviceRecord.status==='revoked')pairMessage('This device was disconnected by a parent. Ask a parent to restore it in Device Management.');
+ else if(active)pairMessage('On a parent’s phone, open Parent Area → Device Management and enter this code within 30 minutes.');
+ else if(!requestBusy)pairMessage('Tap below, then enter the code on a parent’s phone.');
+}
+function sendHeartbeat(){
+ if(!accessGranted||!accessUser||!accessUser.isAnonymous||!deviceRecord||deviceRecord.status!=='approved'||navigator.onLine===false)return;
+ deviceRegistry.doc(accessUser.uid).update({lastSeen:serverTime()}).catch(function(e){console.warn('Device heartbeat:',e.code);});
+}
+function startHeartbeat(){
+ if(heartbeatTimer!==null)return;
+ sendHeartbeat();
+ heartbeatTimer=setInterval(sendHeartbeat,15*60*1000);
+}
+function stopHeartbeat(){if(heartbeatTimer!==null){clearInterval(heartbeatTimer);heartbeatTimer=null;}}
+function randomPairCode(){
+ if(!window.crypto||!window.crypto.getRandomValues)throw Error('This browser cannot generate a secure pairing code.');
+ var n=new Uint32Array(1),limit=4200000000;
+ do{window.crypto.getRandomValues(n);}while(n[0]>=limit);
+ return ('00000000'+(n[0]%100000000)).slice(-8);
+}
+pairButton.onclick=function(){
+ var user=auth.currentUser;
+ if(!user||!user.isAnonymous||!deviceReady||requestBusy||accessGranted)return;
+ if(deviceRecord&&deviceRecord.status==='revoked')return;
+ requestBusy=true;refreshPairPanel();pairMessage('Creating pairing code…');
+ var ref=deviceRegistry.doc(user.uid);
+ db.runTransaction(function(tx){return tx.get(ref).then(function(doc){
+  var data=doc.exists?doc.data():null;
+  if(data&&data.status!=='pending')throw Error('This device has already been reviewed. Ask a parent to check Device Management.');
+  if(validPairing(data))return;
+  tx.set(ref,{status:'pending',code:randomPairCode(),requestedAt:serverTime()});
+ });}).then(function(){requestBusy=false;refreshPairPanel();},function(e){requestBusy=false;refreshPairPanel();pairMessage('Could not pair: '+e.message);});
+};
+function deviceElement(tag,cls,label){var e=document.createElement(tag);if(cls)e.className=cls;if(label!==undefined)e.textContent=label;return e;}
+function buttonFor(row,label,cls,fn){var b=deviceElement('button',cls,label);b.type='button';b.onclick=fn;row.appendChild(b);return b;}
+function renderDeviceManager(){
+ deviceList.textContent='';
+ if(!registryReady)return;
+ var all={};homeUid.forEach(function(uid,i){all[uid]={status:'approved',name:'Previously approved device '+(i+1),legacy:true};});
+ Object.keys(knownDevices).forEach(function(uid){all[uid]=knownDevices[uid];});
+ var count=0;
+ Object.keys(all).forEach(function(uid){
+  var data=all[uid];if(data.status==='pending')return;count++;
+  var name=data.name||'Homebase iPad',row=deviceElement('div','device-manager-row');
+  row.appendChild(deviceElement('strong','',name));
+  var badge=deviceElement('span','device-tag '+(data.status==='approved'?'device-approved':'device-revoked'),data.status==='approved'?'Approved':'Disconnected');row.appendChild(badge);
+  var seen=dateMillis(data.lastSeen);
+  row.appendChild(deviceElement('small','device-meta','ID ending '+uid.slice(-6)+' · '+(seen?'Last synced '+new Date(seen).toLocaleString():'No recent sync recorded')));
+  var actions=deviceElement('div','device-actions');row.appendChild(actions);
+  buttonFor(actions,'Rename','device-secondary',function(){
+   var next=prompt('Device name:',name);if(next===null)return;next=next.trim();if(!next||next.length>60){deviceMessage('Enter a name between 1 and 60 characters.');return;}
+   changeDevice(uid,'rename',next,data.legacy===true);
+  });
+  if(data.status==='approved')buttonFor(actions,'Disconnect','device-danger',function(){
+   if(confirm('Disconnect '+name+'? It will no longer be able to read family information or submit chores.'))changeDevice(uid,'revoke',name,data.legacy===true);
+  });
+  else buttonFor(actions,'Restore','device-secondary',function(){
+   if(confirm('Restore access to '+name+'? Only restore a device you recognize.'))changeDevice(uid,'restore',name,false);
+  });
+  deviceList.appendChild(row);
+ });
+ if(!count)deviceList.appendChild(deviceElement('p','note','No approved devices yet.'));
+}
+function changeDevice(uid,action,name,legacy){
+ if(!localParent(auth.currentUser))return;
+ var ref=deviceRegistry.doc(uid);deviceMessage('Saving device…');
+ db.runTransaction(function(tx){return tx.get(ref).then(function(doc){
+  if(!doc.exists&&(!legacy||homeUid.indexOf(uid)===-1))throw Error('Device not found. Refresh and try again.');
+  var current=doc.exists?doc.data():{status:'approved',name:name};
+  if(current.status!=='approved'&&current.status!=='revoked')throw Error('This device has not been approved.');
+  var nextName=action==='rename'?name:(current.name||name),nextStatus=action==='revoke'?'revoked':action==='restore'?'approved':current.status;
+  // Keep revoked documents: deleting one would reactivate a grandfathered UID.
+  var next={status:nextStatus,name:nextName};
+  if(current.approvedAt)next.approvedAt=current.approvedAt;else if(nextStatus==='approved')next.approvedAt=serverTime();
+  if(current.lastSeen)next.lastSeen=current.lastSeen;
+  tx.set(ref,next);
+ });}).then(function(){deviceMessage(action==='revoke'?'Device disconnected.':action==='restore'?'Device restored.':'Device name saved.');}).catch(function(e){deviceMessage('Could not save device: '+e.message);});
+}
+pairForm.onsubmit=function(e){
+ e.preventDefault();if(!localParent(auth.currentUser)||!registryReady)return;
+ var input=document.getElementById('device-code-input'),nameInput=document.getElementById('device-name-input');
+ var code=input.value.replace(/\s/g,''),name=nameInput.value.trim()||'Homebase iPad';
+ if(!/^\d{8}$/.test(code)||name.length>60){deviceMessage('Enter the 8-digit code from your iPad and a name of up to 60 characters.');return;}
+ var matches=Object.keys(knownDevices).filter(function(uid){var d=knownDevices[uid];return validPairing(d)&&d.code===code;});
+ if(matches.length!==1){deviceMessage(matches.length>1?'Matching codes are ambiguous. Wait for the pairing code to expire and generate a new one.':'No active matching code. Check the iPad or wait a few seconds for its request to sync.');return;}
+ approveButton.disabled=true;deviceMessage('Approving device…');
+ var ref=deviceRegistry.doc(matches[0]);
+ db.runTransaction(function(tx){return tx.get(ref).then(function(doc){
+  var data=doc.exists?doc.data():null;
+  if(!validPairing(data)||data.code!==code)throw Error('This code expired or was already reviewed.');
+  tx.set(ref,{status:'approved',name:name,approvedAt:serverTime()});
+ });}).then(function(){deviceMessage('Device approved! The iPad should connect automatically.');input.value='';}).catch(function(err){deviceMessage('Could not approve: '+err.message);}).then(function(){approveButton.disabled=!registryReady;});
+};
+function startManager(){
+ managerWatch=deviceRegistry.onSnapshot({includeMetadataChanges:true},function(snap){
+  if(snap.metadata.fromCache&&!registryReady)return;
+  registryReady=true;knownDevices={};snap.forEach(function(doc){knownDevices[doc.id]=doc.data();});
+  approveButton.disabled=false;renderDeviceManager();
+ },function(e){registryReady=false;approveButton.disabled=true;deviceList.textContent='';deviceMessage('Device management unavailable: '+e.message);});
+}
+auth.onAuthStateChanged(function(user){
+ if(deviceWatch){deviceWatch();deviceWatch=null;}if(managerWatch){managerWatch();managerWatch=null;}
+ stopHeartbeat();deviceRecord=null;deviceReady=false;registryReady=false;knownDevices={};requestBusy=false;deviceList.textContent='';approveButton.disabled=true;
+ publishAccess(user,false);refreshPairPanel();
+ if(localParent(user)){deviceMessage('Enter a pairing code from the iPad, or manage existing devices below.');startManager();}
+ if(!user||!user.isAnonymous)return;
+ var uid=user.uid;
+ deviceWatch=deviceRegistry.doc(uid).onSnapshot({includeMetadataChanges:true},function(snap){
+  if(!auth.currentUser||auth.currentUser.uid!==uid)return;
+  // Do not grant access based only on an unverified cached record.
+  if(snap.metadata.fromCache&&!deviceReady)return;
+  if(snap.metadata.hasPendingWrites)return;
+  deviceReady=true;deviceRecord=snap.exists?snap.data():null;
+  var approved=deviceRecord?deviceRecord.status==='approved':homeUid.indexOf(uid)!==-1;
+  publishAccess(user,approved);refreshPairPanel();
+  if(approved){
+   status.textContent='🏡 '+(deviceRecord&&deviceRecord.name?deviceRecord.name:'Homebase iPad');
+   if(deviceRecord&&deviceRecord.status==='approved')startHeartbeat();
+  }else{stopHeartbeat();}
+ },function(e){
+  deviceReady=false;deviceRecord=null;stopHeartbeat();publishAccess(user,false);refreshPairPanel();
+  pairMessage('Could not check device authorization: '+e.message+'. Ask a parent to check the Firebase Rules.');
+ });
+});
+setInterval(function(){if(accessUser&&accessUser.isAnonymous&&!accessGranted&&deviceReady&&!requestBusy)refreshPairPanel();},30000);
+window.addEventListener('online',function(){sendHeartbeat();});
+
 var hubDebug=/[?&]debug=1(?:&|$)/.test(window.location.search),hubDebugLines=[];
 function hubDebugLog(which,message){if(!hubDebug)return;var e=document.getElementById('hub-debug-'+which);if(e)e.textContent=message;hubDebugLines.push(which+': '+message);}
 if(hubDebug){document.getElementById('hub-debug').style.display='block';document.getElementById('hub-debug-copy').onclick=function(){var content=hubDebugLines.join('\n');var box=document.createElement('textarea');box.value=content;document.body.appendChild(box);box.select();try{document.execCommand('copy');this.textContent='Copied!';}catch(e){this.textContent='Select the text to copy';}document.body.removeChild(box);};}
@@ -520,16 +686,17 @@ logout.onclick=function(){auth.signOut().catch(function(e){status.textContent=er
 var reconnect=document.getElementById('reconnect-homebase');
 reconnect.onclick=function(){
  reconnect.disabled=true;status.textContent='Connecting this iPad…';
- auth.signInAnonymously().then(function(result){
-  status.textContent='New iPad ID: '+result.user.uid+' — needs parent authorization';
+ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){
+  if(auth.currentUser&&auth.currentUser.isAnonymous)return;
+  return auth.signInAnonymously();
  }).catch(function(err){status.textContent='Could not connect: '+errorText(err);}).then(function(){reconnect.disabled=false;});
 };
 function clearList(){while(list.firstChild)list.removeChild(list.firstChild);}
-auth.onAuthStateChanged(function(user){if(unsubscribe){unsubscribe();unsubscribe=null;}if(requestsUnsub){requestsUnsub();requestsUnsub=null;}if(configUnsub){configUnsub();configUnsub=null;}rewardUnsubs.forEach(function(fn){fn();});rewardUnsubs=[];if(shopUnsub){shopUnsub();shopUnsub=null;}balances={kieran:null,evie:null};history={kieran:[],evie:[]};window.hubRender(window.hubDefaults.slice());window.hubCanSubmit=false;window.hubRequestStatus={};refreshControls();clearApprovals();clearList();area.classList.add('hidden');document.getElementById('parent-open').classList.add('hidden');if(window.hubNavigate)window.hubNavigate('home');info.textContent='';if(!user){hubDebugLog('auth','No Firebase user signed in.');deviceStatus.textContent='';deviceStatus.style.display='none';status.textContent='Not signed in';msg.textContent='Sign in with an approved parent Google account to access shared family information.';login.classList.remove('hidden');logout.classList.add('hidden');reconnect.classList.remove('hidden');return;}
-hubDebugLog('auth','Signed in: '+(user.isAnonymous?'anonymous':'Google')+' | UID: '+user.uid+' | matches authorized homebase: '+(user.isAnonymous&&homeUid.indexOf(user.uid)!==-1?'YES':'NO'));
+window.hubOnAccessChanged(function(user){if(unsubscribe){unsubscribe();unsubscribe=null;}if(requestsUnsub){requestsUnsub();requestsUnsub=null;}if(configUnsub){configUnsub();configUnsub=null;}rewardUnsubs.forEach(function(fn){fn();});rewardUnsubs=[];if(shopUnsub){shopUnsub();shopUnsub=null;}balances={kieran:null,evie:null};history={kieran:[],evie:[]};window.hubRender(window.hubDefaults.slice());window.hubCanSubmit=false;window.hubRequestStatus={};renderRewards();renderShop();refreshControls();clearApprovals();clearList();area.classList.add('hidden');document.getElementById('parent-open').classList.add('hidden');if(window.hubNavigate)window.hubNavigate('home');info.textContent='';if(!user){hubDebugLog('auth','No Firebase user signed in.');deviceStatus.textContent='';deviceStatus.style.display='none';status.textContent='Not signed in';msg.textContent='Sign in with an approved parent Google account to access shared family information.';login.classList.remove('hidden');logout.classList.add('hidden');reconnect.classList.remove('hidden');return;}
+hubDebugLog('auth','Signed in: '+(user.isAnonymous?'anonymous':'Google')+' | UID: '+user.uid+' | matches authorized homebase: '+(window.hubIsHomebase(user)?'YES':'NO'));
 
-if(user.isAnonymous){login.classList.add('hidden');logout.classList.add('hidden');reconnect.classList.add('hidden');status.textContent=homeUid.indexOf(user.uid)!==-1?'🏡 Homebase iPad':'New iPad ID: '+user.uid+' — needs parent authorization';if(homeUid.indexOf(user.uid)!==-1){subscribeRewards(false);subscribeConfig(false);}
- if(homeUid.indexOf(user.uid)!==-1){window.hubCanSubmit=true;deviceStatus.textContent='';deviceStatus.style.display='none';requestsUnsub=requests.onSnapshot(function(snapshot){window.hubRequestStatus={};snapshot.forEach(function(doc){window.hubRequestStatus[doc.id]=doc.data().status;});refreshControls();},function(e){deviceStatus.style.display='block';deviceStatus.textContent='Cannot load chores: '+e.message;});}
+if(user.isAnonymous){login.classList.add('hidden');logout.classList.add('hidden');reconnect.classList.add('hidden');status.textContent=window.hubIsHomebase(user)?'🏡 Homebase iPad':'Homebase needs parent authorization';if(window.hubIsHomebase(user)){subscribeRewards(false);subscribeConfig(false);}
+ if(window.hubIsHomebase(user)){window.hubCanSubmit=true;deviceStatus.textContent='';deviceStatus.style.display='none';requestsUnsub=requests.onSnapshot(function(snapshot){window.hubRequestStatus={};snapshot.forEach(function(doc){window.hubRequestStatus[doc.id]=doc.data().status;});refreshControls();},function(e){deviceStatus.style.display='block';deviceStatus.textContent='Cannot load chores: '+e.message;});}
  else{deviceStatus.textContent='';deviceStatus.style.display='none';}
  refreshControls();return;}
  reconnect.classList.add('hidden');login.classList.add('hidden');logout.classList.remove('hidden');status.textContent='Signed in: '+(user.email||'Google account');
@@ -607,7 +774,7 @@ if(!window.firebase)return;
 var auth=firebase.auth(),db=firebase.firestore();
 var root=document.getElementById('calendar-events'),status=document.getElementById('calendar-status'),stop=null;
 var allowed=['veronicalillianjohnson@gmail.com','joshcooperjohnson@gmail.com'];
-var homeUid=['GJprO8II11grgG9nffWdUeHE14K3','UZepnsVmXDOIJAhfraw2bEOIPXq1','jSHsYKuMmqcuIQoyeNrbbChkn9i1'];
+
 function dateOf(v){if(!v)return null;if(typeof v.toDate==='function')return v.toDate();if(typeof v.seconds==='number')return new Date(v.seconds*1000);var d=new Date(v);return isNaN(d.getTime())?null:d;}
 function denverDay(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
 var allEvents=[],calendarParent=false;
@@ -645,12 +812,12 @@ document.getElementById('month-next').onclick=function(){shownMonth.setMonth(sho
 window.hubRenderMonth=renderMonth;
 function render(){root.textContent='';var today=denverDay(new Date()),visible=eventsForDay(today);status.textContent=visible.length?'':'No events scheduled for today.';visible.forEach(function(e){root.appendChild(eventNode(e));});renderMonth();}
 function show(snapshot){allEvents=[];snapshot.forEach(function(doc){var x=doc.data(),start=dateOf(x.start),end=dateOf(x.end);if(start)allEvents.push({title:String(x.title||'Untitled event'),start:start,end:end,allDay:x.allDay===true,docId:doc.id});});allEvents.sort(function(a,b){return a.start-b.start;});render();}
-auth.onAuthStateChanged(function(user){
+window.hubOnAccessChanged(function(user){
  if(stop){stop();stop=null;}allEvents=[];root.textContent='';
  var parent=user&&!user.isAnonymous&&user.emailVerified&&allowed.indexOf((user.email||'').toLowerCase())!==-1;
- var home=user&&user.isAnonymous&&homeUid.indexOf(user.uid)!==-1;
+ var home=window.hubIsHomebase(user);
  calendarParent=!!parent;
- if(!parent&&!home){status.textContent='Sign in on an approved device to see family events.';return;}
+ if(!parent&&!home){status.textContent='Sign in on an approved device to see family events.';renderMonth();return;}
  status.textContent='Loading family calendar…';
  stop=calendarCollection.onSnapshot(show,function(e){status.textContent='Could not load calendar: '+e.message;});
 });
@@ -696,7 +863,7 @@ auth.onAuthStateChanged(function(user){
 <script>
 (function(){
  'use strict';
- var homeParts=['daily-overview','device-status','kid-picker','dashboard-navigation','kid-dashboards','countdown-home'];
+ var homeParts=['daily-overview','device-status','device-pairing','kid-picker','dashboard-navigation','kid-dashboards','countdown-home'];
  var screenIds=['calendar-screen','countdown-screen','parent-screen'];
  window.hubNavigate=function(page){
   var isHome=page==='home';
@@ -716,7 +883,7 @@ auth.onAuthStateChanged(function(user){
  var db=firebase.firestore(),auth=firebase.auth();
  var docRef=db.collection('family').doc('johnson').collection('config').doc('countdowns');
  var parents=['veronicalillianjohnson@gmail.com','joshcooperjohnson@gmail.com'];
- var homeUid=['GJprO8II11grgG9nffWdUeHE14K3','UZepnsVmXDOIJAhfraw2bEOIPXq1','jSHsYKuMmqcuIQoyeNrbbChkn9i1'];
+ 
  var countdowns=[],unsubscribe=null,isParent=false,saving=false;
  var mount=document.getElementById('countdown-manager-mount');
  mount.innerHTML='<details class="parent-module"><summary>🎉 Manage Countdowns</summary><div class="parent-module-body"><form id="countdown-form" class="countdown-form"><label>Event name<input id="cd-name" maxlength="80" required placeholder="Family vacation"></label><label>Emoji<input id="cd-emoji" maxlength="8" placeholder="🎉"></label><label>Date<input id="cd-date" type="date" required></label><label>Who is it for?<select id="cd-child"><option value="all">Whole family</option><option value="kieran">Kieran</option><option value="evie">Evie</option></select></label><label><input type="checkbox" id="cd-repeat" style="width:auto"> Repeat every year</label><button type="submit" id="cd-save">Add countdown</button><button type="button" id="cd-cancel" class="hidden">Cancel edit</button></form><p id="cd-status" class="countdown-status"></p><div id="cd-list"></div></div></details>';
@@ -748,7 +915,7 @@ auth.onAuthStateChanged(function(user){
  function reset(){editing=null;document.getElementById('countdown-form').reset();document.getElementById('cd-save').textContent='Add countdown';document.getElementById('cd-cancel').classList.add('hidden');}
  document.getElementById('cd-cancel').onclick=reset;
  document.getElementById('countdown-form').onsubmit=function(e){e.preventDefault();if(!isParent)return;var name=document.getElementById('cd-name').value.trim(),date=document.getElementById('cd-date').value;if(!name||!date)return;var item={id:editing||'cd-'+Date.now(),name:name,date:date,emoji:document.getElementById('cd-emoji').value.trim()||'🎉',child:document.getElementById('cd-child').value,repeat:document.getElementById('cd-repeat').checked};save('upsert',item);};
- auth.onAuthStateChanged(function(user){if(unsubscribe){unsubscribe();unsubscribe=null;}isParent=!!(user&&!user.isAnonymous&&user.emailVerified&&parents.indexOf((user.email||'').toLowerCase())!==-1);var home=!!(user&&user.isAnonymous&&homeUid.indexOf(user.uid)!==-1);countdowns=[];render();if(!isParent&&!home)return;unsubscribe=docRef.onSnapshot(function(snap){var data=snap.data();countdowns=data&&Array.isArray(data.items)?data.items:[];render();},function(e){document.getElementById('cd-status').textContent='Countdown sync unavailable: '+e.message;});});
+ window.hubOnAccessChanged(function(user){if(unsubscribe){unsubscribe();unsubscribe=null;}isParent=!!(user&&!user.isAnonymous&&user.emailVerified&&parents.indexOf((user.email||'').toLowerCase())!==-1);var home=!!(window.hubIsHomebase(user));countdowns=[];render();if(!isParent&&!home)return;unsubscribe=docRef.onSnapshot(function(snap){var data=snap.data();countdowns=data&&Array.isArray(data.items)?data.items:[];render();},function(e){document.getElementById('cd-status').textContent='Countdown sync unavailable: '+e.message;});});
  render();
 })();
 </script>
@@ -758,7 +925,7 @@ auth.onAuthStateChanged(function(user){
    Does not clear storage, log out, or modify Firebase authentication. */
 (function(){
  'use strict';
- var release='JFH_RELEASE_20261017_DOGS_WEATHER_CACHE_02';
+ var release='JFH_RELEASE_20261222_DEVICE_PAIRING_01';
  var startedDay=localDay();
  var checking=false,lastCheck=0,reloadPending=false;
  function localDay(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
@@ -800,6 +967,7 @@ auth.onAuthStateChanged(function(user){
  setInterval(check,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
  window.addEventListener('pageshow',check);
+ window.addEventListener('online',check);
  window.addEventListener('focus',check);
  // Check for deployed updates shortly after opening, then periodically.
  setTimeout(check,10000);
